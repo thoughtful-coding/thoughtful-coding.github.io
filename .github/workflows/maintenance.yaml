@@ -1,0 +1,74 @@
+# Runs checks on chore/** branches and commits results to ci-report/ (no local npm needed).
+# Put npm commands in ci-report/update-cmd to apply them before the checks.
+name: Maintenance Report
+
+on:
+  push:
+    branches: ["chore/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maint-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  NO_COLOR: "1"
+  FORCE_COLOR: "0"
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install, update, and check
+        run: |
+          R=ci-report
+          mkdir -p $R
+          rm -f $R/*.txt
+          echo "sha: ${GITHUB_SHA::7}  run: $GITHUB_RUN_ID  $(date -u)" > $R/summary.txt
+
+          check() {
+            local name=$1; shift
+            if "$@" > "$R/$name.txt" 2>&1; then
+              echo "$name: PASS" >> $R/summary.txt
+            else
+              echo "$name: FAIL" >> $R/summary.txt
+            fi
+          }
+
+          if [ -s $R/update-cmd ]; then
+            echo "update-cmd: $(cat $R/update-cmd | tr '\n' ';')" >> $R/summary.txt
+            check update bash -e $R/update-cmd
+            : > $R/update-cmd
+          else
+            check install npm ci
+          fi
+
+          check format npm run format:check
+          check stylelint npm run stylelint
+          check lint npm run lint
+          check typecheck npm run typecheck
+          check test npx vitest run
+          check build env NODE_ENV=production npm run build
+          check outdated npm outdated
+          check audit npm audit
+          npm ls --depth=0 > $R/versions.txt 2>&1 || true
+
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add ci-report package.json package-lock.json
+          git diff --cached --quiet && exit 0
+          git commit -m "ci: maintenance report for ${GITHUB_SHA::7}"
+          git push
