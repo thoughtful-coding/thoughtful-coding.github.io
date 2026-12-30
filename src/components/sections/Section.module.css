@@ -71,8 +71,7 @@
 
 .content ul,
 .content ol {
-  margin: 0.5em;
-  margin-left: 0.5em; /* Indent lists */
+  margin: 0.5em; /* Indent lists */
   padding-top: 0;
   padding-bottom: 0;
 }
