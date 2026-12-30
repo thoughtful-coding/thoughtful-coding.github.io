@@ -64,6 +64,9 @@ jobs:
           node scripts/fetch-courses.js > $R/e2e-setup.txt 2>&1
           npx playwright install --with-deps chromium >> $R/e2e-setup.txt 2>&1
           check e2e npx playwright test --project=unauthenticated --grep-invert @flaky --reporter=list
+          for f in .playwright/test-results/*/error-context.md; do
+            [ -f "$f" ] && { echo "=== $f"; cat "$f"; } >> $R/e2e-failures.txt
+          done
           check outdated npm outdated
           check audit npm audit
           npm ls --depth=0 > $R/versions.txt 2>&1 || true
