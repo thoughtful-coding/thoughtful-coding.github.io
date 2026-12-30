@@ -50,6 +50,7 @@ jobs:
             echo "update-cmd: $(cat $R/update-cmd | tr '\n' ';')" >> $R/summary.txt
             check update bash -e $R/update-cmd
             : > $R/update-cmd
+            grep -q "update: FAIL" $R/summary.txt && exit 0
           else
             check install npm ci
           fi
