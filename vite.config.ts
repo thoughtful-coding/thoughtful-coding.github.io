@@ -2,7 +2,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import courseSources from "./courses/courses.json";
+import courseSources from "./courses/courses.json" with { type: "json" };
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -14,7 +14,6 @@ const coursesToCopy = courseSources
 export default defineConfig({
   base: "/",
   server: {
-    appType: "spa",
     headers: {
       "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
     },

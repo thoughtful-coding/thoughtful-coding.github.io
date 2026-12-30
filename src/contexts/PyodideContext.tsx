@@ -221,7 +221,7 @@ export const PyodideProvider: React.FC<PyodideProviderProps> = ({
       let stdout = "";
       let stderr = "";
       let result: any = null;
-      let timeoutId: NodeJS.Timeout | null = null;
+      let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
       try {
         // Temporarily redirect stdout/stderr for this specific run
