@@ -30,9 +30,9 @@ thoughtful-python-react@0.0.0 /home/runner/work/thoughtful-coding.github.io/thou
 ├── react@19.3.1
 ├── real-turtle@1.1.6
 ├── remark-gfm@4.0.1
-├── stylelint-config-standard@39.0.1
-├── stylelint-order@7.0.1
-├── stylelint@16.26.1
+├── stylelint-config-standard@41.1.0
+├── stylelint-order@9.0.0
+├── stylelint@18.3.0
 ├── typescript-eslint@8.79.0
 ├── typescript@6.0.3
 ├── uuid@11.1.1
