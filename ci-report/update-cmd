@@ -1,1 +1,0 @@
-npm install || { cat ~/.npm/_logs/*eresolve-report.txt 2>/dev/null; exit 1; }
