@@ -1,15 +1,10 @@
-Package                      Current   Wanted   Latest  Location                                  Depended by
-@eslint/js                    9.39.5   9.39.5   10.0.1  node_modules/@eslint/js                   thoughtful-coding.github.io
-@react-oauth/google           0.12.2   0.12.2   0.13.5  node_modules/@react-oauth/google          thoughtful-coding.github.io
-@testing-library/jest-dom      6.9.1    6.9.1    8.0.0  node_modules/@testing-library/jest-dom    thoughtful-coding.github.io
-eslint                        9.39.5   9.39.5  10.17.0  node_modules/eslint                       thoughtful-coding.github.io
-eslint-plugin-react-hooks      5.2.0    5.2.0    7.1.1  node_modules/eslint-plugin-react-hooks    thoughtful-coding.github.io
-eslint-plugin-react-refresh   0.4.26   0.4.26    0.5.8  node_modules/eslint-plugin-react-refresh  thoughtful-coding.github.io
-globals                       16.5.0   16.5.0  17.15.1  node_modules/globals                      thoughtful-coding.github.io
-immer                         10.2.0   10.2.0  11.2.26  node_modules/immer                        thoughtful-coding.github.io
-pixelmatch                     7.2.0    7.2.0    8.0.0  node_modules/pixelmatch                   thoughtful-coding.github.io
-stylelint                    16.26.1  16.26.1   18.3.0  node_modules/stylelint                    thoughtful-coding.github.io
-stylelint-config-standard     39.0.1   39.0.1   41.1.0  node_modules/stylelint-config-standard    thoughtful-coding.github.io
-stylelint-order                7.0.1    7.0.1    9.0.0  node_modules/stylelint-order              thoughtful-coding.github.io
-typescript                     6.0.3    6.0.3    7.1.2  node_modules/typescript                   thoughtful-coding.github.io
-uuid                          11.1.1   11.1.1   14.0.3  node_modules/uuid                         thoughtful-coding.github.io
+Package                    Current   Wanted   Latest  Location                                Depended by
+@react-oauth/google         0.12.2   0.12.2   0.13.5  node_modules/@react-oauth/google        thoughtful-coding.github.io
+@testing-library/jest-dom    6.9.1    6.9.1    8.0.0  node_modules/@testing-library/jest-dom  thoughtful-coding.github.io
+immer                       10.2.0   10.2.0  11.2.26  node_modules/immer                      thoughtful-coding.github.io
+pixelmatch                   7.2.0    7.2.0    8.0.0  node_modules/pixelmatch                 thoughtful-coding.github.io
+stylelint                  16.26.1  16.26.1   18.3.0  node_modules/stylelint                  thoughtful-coding.github.io
+stylelint-config-standard   39.0.1   39.0.1   41.1.0  node_modules/stylelint-config-standard  thoughtful-coding.github.io
+stylelint-order              7.0.1    7.0.1    9.0.0  node_modules/stylelint-order            thoughtful-coding.github.io
+typescript                   6.0.3    6.0.3    7.1.2  node_modules/typescript                 thoughtful-coding.github.io
+uuid                        11.1.1   11.1.1   14.0.3  node_modules/uuid                       thoughtful-coding.github.io

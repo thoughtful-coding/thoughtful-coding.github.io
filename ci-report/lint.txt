@@ -6,19 +6,249 @@
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/content_blocks/__tests__/ContentRenderer.test.tsx
   82:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByAssignmentView.tsx
+   73:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByAssignmentView.tsx:73:5
+  71 |   // Reset selections when unit changes
+  72 |   useEffect(() => {
+> 73 |     setSelectedAssignmentKey(null);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  74 |     setSubmissions([]);
+  75 |     setSubmissionsError(null);
+  76 |   }, [selectedUnitId]);                                                                 react-hooks/set-state-in-effect
+  137:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByAssignmentView.tsx:137:9
+  135 |       );
+  136 |       if (targetAssignment && targetAssignment.key !== selectedAssignmentKey) {
+> 137 |         setSelectedAssignmentKey(targetAssignment.key);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  138 |       }
+  139 |     } else if (!lessonIdFromUrl) {
+  140 |       setSelectedAssignmentKey(null);  react-hooks/set-state-in-effect
+  181:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByAssignmentView.tsx:181:7
+  179 |     );
+  180 |     if (assignment) {
+> 181 |       fetchSubmissionsForSelectedAssignment(assignment);
+      |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  182 |     } else {
+  183 |       setSubmissions([]);
+  184 |     }                                                                                      react-hooks/set-state-in-effect
+
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByStudentView.tsx
-  106:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  158:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   69:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByStudentView.tsx:69:7
+  67 |   useEffect(() => {
+  68 |     if (!selectedStudentId || !isAuthenticated) {
+> 69 |       setStudentProfile(null);
+     |       ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  70 |       setEnrichedProfile(null);
+  71 |       setError(null);
+  72 |       return;  react-hooks/set-state-in-effect
+   99:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByStudentView.tsx:99:7
+   97 |   useEffect(() => {
+   98 |     if (!studentProfile || lessonDataMap.size === 0) {
+>  99 |       setEnrichedProfile(null);
+      |       ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  100 |       return;
+  101 |     }
+  102 |                                    react-hooks/set-state-in-effect
+  106:50  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-explicit-any
+  158:39  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewClassProgressView.tsx
+  87:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewClassProgressView.tsx:87:7
+  85 |   useEffect(() => {
+  86 |     if (!selectedUnitId || !isAuthenticated) {
+> 87 |       setDisplayableClassProgress([]);
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  88 |       setRawStudentData([]);
+  89 |       setSelectedUnitLessons([]);
+  90 |       return;  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewLearningEntriesView.tsx
+   87:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewLearningEntriesView.tsx:87:7
+  85 |
+  86 |     if (studentFromUrl && studentFromUrl !== selectedStudentId) {
+> 87 |       setSelectedStudentId(studentFromUrl);
+     |       ^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  88 |     }
+  89 |     if (filterFromUrl && ["all", "lesson", "custom"].includes(filterFromUrl)) {
+  90 |       setEntryFilter(filterFromUrl);    react-hooks/set-state-in-effect
+  131:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewLearningEntriesView.tsx:131:7
+  129 |       fetchStudentFinalEntries();
+  130 |     } else {
+> 131 |       setFinalLearningEntries([]);
+      |       ^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  132 |       setDisplayableFinalEntries([]);
+  133 |       setCurrentEntryIndex(null);
+  134 |     }                                                                  react-hooks/set-state-in-effect
+  155:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewLearningEntriesView.tsx:155:5
+  153 |
+  154 |     workItems.sort((a, b) => b.sortDate.getTime() - a.sortDate.getTime()); // Newest first
+> 155 |     setDisplayableFinalEntries(workItems);
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  156 |
+  157 |     // Handle pending entry from URL or default to first
+  158 |     if (workItems.length > 0) {  react-hooks/set-state-in-effect
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/shared/ReviewStudentDetailView.tsx
-  100:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  162:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   93:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/shared/ReviewStudentDetailView.tsx:93:7
+  91 |   useEffect(() => {
+  92 |     if (!studentProfile || lessonDataMap.size === 0) {
+> 93 |       setEnrichedProfile(null);
+     |       ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  94 |       return;
+  95 |     }
+  96 |  react-hooks/set-state-in-effect
+  100:50  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  162:39  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/DebuggerSection.tsx
+  42:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/DebuggerSection.tsx:42:5
+  40 |   useEffect(() => {
+  41 |     // Reset state when the section or its initial code changes
+> 42 |     setUserCode(section.example.initialCode);
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  43 |     setCurrentStepIndex(-1);
+  44 |     setBreakpoints(new Set());
+  45 |   }, [section.id, section.example.initialCode]);  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/FillInSection.tsx
+  378:11  error  Error: Cannot reassign variable after render completes
+
+Reassigning `position` after render has completed can cause inconsistent behavior on subsequent renders. Consider using state instead.
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/FillInSection.tsx:378:11
+  376 |         {segments.map((seg: FillInSegment, i) => {
+  377 |           if (seg.kind === "text") return <span key={i}>{seg.value}</span>;
+> 378 |           position += 1;
+      |           ^^^^^^^^ Cannot reassign `position` after render completes
+  379 |           const name = seg.name;
+  380 |           return (
+  381 |             <FillInBlank  react-hooks/immutability
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/MatchingSection.tsx
+  68:39  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/MatchingSection.tsx:68:39
+  66 |       return section.initialOrder.map((index) => allOptions[index]);
+  67 |     }
+> 68 |     return [...allOptions].sort(() => Math.random() - 0.5);
+     |                                       ^^^^^^^^^^^^^ Cannot call impure function
+  69 |   }, [allOptions, section.initialOrder]);
+  70 |
+  71 |   // --- State and Completion Logic ---  react-hooks/purity
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/MultipleSelectionSection.tsx
   96:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/PRIMMSection.tsx
   96:6  warning  React Hook useCallback has a missing dependency: 'section.example.libraryCode'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/RefactorSection.tsx
+  114:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/RefactorSection.tsx:114:5
+  112 |   useEffect(() => {
+  113 |     if (!needsPylint || isPyodideLoading) return;
+> 114 |     setIsPylintLoading(true);
+      |     ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  115 |     loadPylint()
+  116 |       .catch(console.error)
+  117 |       .finally(() => setIsPylintLoading(false));  react-hooks/set-state-in-effect
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
   113:5  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
@@ -27,11 +257,27 @@
   71:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/contexts/PyodideContext.tsx
-   22:11  warning  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
-  196:6   warning  React Hook useEffect has a missing dependency: 'isLoading'. Either include it or remove the dependency array                    react-hooks/exhaustive-deps
-  223:19  warning  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
-  305:21  warning  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
-  415:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+   22:11  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  123:33  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/contexts/PyodideContext.tsx:123:33
+  121 |     // Prevent initialization if already loaded, already initializing, or promise ref exists
+  122 |     if (pyodide || isInitializing || initPromise.current) {
+> 123 |       if (pyodide && isLoading) setIsLoading(false); // Ensure loading is false if already loaded
+      |                                 ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  124 |       // console.log("Skipping initialization:", { hasPyodide: !!pyodide, isInitializing, hasPromise: !!initPromise.current });
+  125 |       return;
+  126 |     }  react-hooks/set-state-in-effect
+  196:6   warning  React Hook useEffect has a missing dependency: 'isLoading'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+  223:19  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  305:21  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  415:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-refresh/only-export-components
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useAuthHandlers.test.ts
   24:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -124,12 +370,228 @@
   544:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   812:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useActiveTestSuite.ts
+  56:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useActiveTestSuite.ts:56:5
+  54 |   // Reload tests if the user/storage key changes
+  55 |   useEffect(() => {
+> 56 |     setActiveTests(
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  57 |       loadProgress<ActiveTest[]>(
+  58 |         currentStorageUserId,
+  59 |         ACTIVE_TESTS_STORAGE_KEY  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useAuthHandlers.ts
+  33:36  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `options`, but the source dependencies were [logout, navigate, options?.redirectOnLogout]. Inferred less specific property than source.
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useAuthHandlers.ts:33:36
+  31 |   }, []);
+  32 |
+> 33 |   const handleLogout = useCallback(() => {
+     |                                    ^^^^^^^
+> 34 |     googleLogout();
+     | ^^^^^^^^^^^^^^^^^^^
+> 35 |     logout();
+     | ^^^^^^^^^^^^^^^^^^^
+> 36 |     if (options?.redirectOnLogout) {
+     | ^^^^^^^^^^^^^^^^^^^
+> 37 |       navigate(options.redirectOnLogout);
+     | ^^^^^^^^^^^^^^^^^^^
+> 38 |     }
+     | ^^^^^^^^^^^^^^^^^^^
+> 39 |   }, [logout, navigate, options?.redirectOnLogout]);
+     | ^^^^ Could not preserve existing manual memoization
+  40 |
+  41 |   return {
+  42 |     handleLoginSuccess,  react-hooks/preserve-manual-memoization
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCourseStudentSelection.ts
+  40:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCourseStudentSelection.ts:40:7
+  38 |
+  39 |     if (courseFromUrl && courseFromUrl !== selectedCourseId) {
+> 40 |       setSelectedCourseId(courseFromUrl);
+     |       ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  41 |     }
+  42 |     if (studentFromUrl && studentFromUrl !== selectedStudentId) {
+  43 |       // Validate student exists  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCourseUnitSelection.ts
+  72:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCourseUnitSelection.ts:72:7
+  70 |
+  71 |     if (courseFromUrl && courseFromUrl !== selectedCourseId) {
+> 72 |       setSelectedCourseId(courseFromUrl);
+     |       ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  73 |     }
+  74 |     if (includeUnit && unitFromUrl && unitFromUrl !== selectedUnitId) {
+  75 |       setSelectedUnitId(unitFromUrl);  react-hooks/set-state-in-effect
+  88:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCourseUnitSelection.ts:88:9
+  86 |       );
+  87 |       if (!unitBelongsToCourse) {
+> 88 |         setSelectedUnitId("");
+     |         ^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  89 |         setSearchParams({ course: selectedCourseId });
+  90 |       }
+  91 |     }                                                                                react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCurriculumData.ts
+  75:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useCurriculumData.ts:75:7
+  73 |   useEffect(() => {
+  74 |     if (!unitId) {
+> 75 |       setLessons([]);
+     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  76 |       setIsLoading(false);
+  77 |       setError(null);
+  78 |       return;  react-hooks/set-state-in-effect
+
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useInteractiveTableLogic.ts
   107:19  warning  Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
   209:5   warning  React Hook useCallback has a missing dependency: 'libraryCode'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/usePredictionLogic.ts
   145:5  warning  React Hook useCallback has a missing dependency: 'libraryCode'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useQuizLogic.ts
+  51:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useQuizLogic.ts:51:5
+  49 |   // Effect to synchronize local disabled state with global penalty
+  50 |   useEffect(() => {
+> 51 |     setIsLocallyDisabled(isPenaltyActiveGlobally);
+     |     ^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  52 |   }, [isPenaltyActiveGlobally]);
+  53 |
+  54 |   const checkQuizCompletion = useCallback(  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useReflectionWorkflow.ts
+  129:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useReflectionWorkflow.ts:129:5
+  127 |
+  128 |   useEffect(() => {
+> 129 |     fetchAndUpdateHistory();
+      |     ^^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  130 |   }, [fetchAndUpdateHistory]);
+  131 |
+  132 |   // Populate fields from latest server draft on mount (for recovery after refresh)                                                                                                                                    react-hooks/set-state-in-effect
+  139:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useReflectionWorkflow.ts:139:9
+  137 |       // Only populate non-predefined fields that are still at defaults
+  138 |       if (!isTopicPredefined && !currentTopic.trim() && latestDraft.userTopic) {
+> 139 |         setCurrentTopic(latestDraft.userTopic);
+      |         ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  140 |       }
+  141 |       if (
+  142 |         !isCodePredefined &&                                                 react-hooks/set-state-in-effect
+  162:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useReflectionWorkflow.ts:162:5
+  160 |   // Reset fields when defaults change
+  161 |   useEffect(() => {
+> 162 |     setCurrentTopic(isTopicPredefined ? defaultTopic : currentTopic);
+      |     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  163 |     setCurrentCode(isCodePredefined ? defaultCode : defaultCode || "");
+  164 |     setCurrentExplanation(
+  165 |       isExplanationPredefined ? defaultExplanation : currentExplanation  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useSectionProgress.ts
+   75:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useSectionProgress.ts:75:5
+  73 |   useEffect(() => {
+  74 |     const isNowComplete = checkCompletion(state);
+> 75 |     setIsLocallyComplete(isNowComplete);
+     |     ^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  76 |     if (isNowComplete) {
+  77 |       completeSection(unitId, lessonId, sectionId);
+  78 |     }  react-hooks/set-state-in-effect
+  102:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useSectionProgress.ts:102:5
+  100 |     }
+  101 |
+> 102 |     setStateInternal((currentState) => {
+      |     ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  103 |       if (
+  104 |         typeof newEffectiveState === "object" &&
+  105 |         newEffectiveState !== null &&                                               react-hooks/set-state-in-effect
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useStoreCoordination.ts
   57:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -145,6 +607,32 @@
   16:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   17:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   18:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTurtleExecution.ts
+  277:21  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTurtleExecution.ts:277:21
+  275 |     isLoading: isRunning || isPyodideLoading,
+  276 |     error: error || pyodideError,
+> 277 |     turtleInstance: jsTurtleRef.current,
+      |                     ^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  278 |   };
+  279 | };
+  280 |  react-hooks/refs
+  277:21  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTurtleExecution.ts:277:21
+  275 |     isLoading: isRunning || isPyodideLoading,
+  276 |     error: error || pyodideError,
+> 277 |     turtleInstance: jsTurtleRef.current,
+      |                     ^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  278 |   };
+  279 | };
+  280 |  react-hooks/refs
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTurtleTestDisplay.ts
   114:6  warning  React Hook useMemo has a missing dependency: 'courseId'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
@@ -164,15 +652,89 @@
   220:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/apiService.ts
-  151:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  154:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   82:7   error    There is no `cause` attached to the symptom error being thrown  preserve-caught-error
+  151:21  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
+  154:30  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/pyodideUtils.ts
-   4:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-   5:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  10:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  11:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  12:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+    4:10  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
+    5:13  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
+   10:10  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
+   11:13  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
+   12:11  warning  Unexpected any. Specify a different type                        @typescript-eslint/no-explicit-any
+  198:7   error    There is no `cause` attached to the symptom error being thrown  preserve-caught-error
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/instructor/InstructorDashboardPage.tsx
+  47:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/instructor/InstructorDashboardPage.tsx:47:7
+  45 |   useEffect(() => {
+  46 |     if (!isAuthenticated) {
+> 47 |       setIsLoading(false);
+     |       ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  48 |       return;
+  49 |     }
+  50 |     const loadCommonData = async () => {  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/CodeEditorPage.tsx
+  61:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/CodeEditorPage.tsx:61:5
+  59 |   // Reload local code states if user changes
+  60 |   useEffect(() => {
+> 61 |     setMainCode(
+     |     ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  62 |       loadProgress<string>(currentStorageUserId, MAIN_CODE_STORAGE_KEY) ||
+  63 |         '# Write your main Python code here\n\ndef greet(name):\n  return f"Hello, {name}!"\n'
+  64 |     );  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/ConfigurationPage.tsx
+  41:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/ConfigurationPage.tsx:41:7
+  39 |     );
+  40 |     if (savedProfile && savedProfile.displayName) {
+> 41 |       setDisplayName(savedProfile.displayName);
+     |       ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  42 |     } else if (authUser?.name) {
+  43 |       // Fallback to Google name if no display name set
+  44 |       setDisplayName(authUser.name);  react-hooks/set-state-in-effect
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/LearningEntriesPage.tsx
+  50:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/LearningEntriesPage.tsx:50:7
+  48 |     // ... data fetching logic remains the same ...
+  49 |     if (!isAuthenticated) {
+> 50 |       setError("Please log in to view your learning entries.");
+     |       ^^^^^^^^ Avoid calling setState() directly within an effect
+  51 |       setIsLoading(false);
+  52 |       setFinalEntries([]);
+  53 |       return;  react-hooks/set-state-in-effect
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/LessonPage.tsx
   359:68  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -186,11 +748,35 @@
   45:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/progressStore.ts
-  32:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   32:20  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-explicit-any
+  854:34  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/progressStore.ts:854:34
+  852 | export const useRemainingPenaltyTime = (): number => {
+  853 |   const penaltyEndTime = useProgressStore((state) => state.penaltyEndTime);
+> 854 |   if (penaltyEndTime === null || Date.now() >= penaltyEndTime) return 0;
+      |                                  ^^^^^^^^^^ Cannot call impure function
+  855 |   return Math.ceil((penaltyEndTime - Date.now()) / 1000);
+  856 | };
+  857 | export const useIsSyncing = () => useProgressStore((state) => state.isSyncing);  react-hooks/purity
+  855:38  error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/progressStore.ts:855:38
+  853 |   const penaltyEndTime = useProgressStore((state) => state.penaltyEndTime);
+  854 |   if (penaltyEndTime === null || Date.now() >= penaltyEndTime) return 0;
+> 855 |   return Math.ceil((penaltyEndTime - Date.now()) / 1000);
+      |                                      ^^^^^^^^^^ Cannot call impure function
+  856 | };
+  857 | export const useIsSyncing = () => useProgressStore((state) => state.isSyncing);
+  858 | export const useLastSyncError = () =>               react-hooks/purity
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/test-utils.tsx
-   6:7  warning  Fast refresh only works when a file only exports components. Move your component(s) to a separate file  react-refresh/only-export-components
-  17:1  warning  This rule can't verify that `export *` only exports components                                          react-refresh/only-export-components
+   6:7  warning  Fast refresh only works when a file only exports components. Move your component(s) to a separate file. If all exports are HOCs, add them to the `extraHOCs` option  react-refresh/only-export-components
+  17:1  warning  This rule can't verify that `export *` only exports components                                                                                                       react-refresh/only-export-components
 
 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/types/apiServiceTypes.ts
    62:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -211,6 +797,6 @@
   23:23  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
   25:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
-✖ 132 problems (0 errors, 132 warnings)
+✖ 169 problems (37 errors, 132 warnings)
   0 errors and 1 warning potentially fixable with the `--fix` option.
 

@@ -1,9 +1,9 @@
-sha: 1a4b257  run: 52838841126  Wed Dec 30 20:59:53 UTC 2026
+sha: c9f868f  run: 52839900629  Wed Dec 30 21:06:12 UTC 2026
 update-cmd: npm install || { cat ~/.npm/_logs/*eresolve-report.txt 2>/dev/null; exit 1; };
 update: PASS
 format: PASS
 stylelint: PASS
-lint: PASS
+lint: FAIL
 typecheck: PASS
 test: PASS
 build: PASS
