@@ -1,0 +1,216 @@
+
+> thoughtful-python-react@0.0.0 lint
+> eslint .
+
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/content_blocks/__tests__/ContentRenderer.test.tsx
+  82:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/ReviewByStudentView.tsx
+  106:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  158:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/shared/ReviewStudentDetailView.tsx
+  100:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  162:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/MultipleSelectionSection.tsx
+  96:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/PRIMMSection.tsx
+  96:6  warning  React Hook useCallback has a missing dependency: 'section.example.libraryCode'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
+  113:5  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/sections/__tests__/RefactorSection.test.tsx
+  71:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/contexts/PyodideContext.tsx
+   22:11  warning  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  196:6   warning  React Hook useEffect has a missing dependency: 'isLoading'. Either include it or remove the dependency array                    react-hooks/exhaustive-deps
+  223:19  warning  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  305:21  warning  Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  415:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useAuthHandlers.test.ts
+  24:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useDebuggerLogic.test.ts
+   18:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  191:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  276:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  291:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useEnhancedPRIMM.test.ts
+   54:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   63:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  177:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  220:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  306:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  361:60  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  372:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  385:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  402:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useInteractiveExample.test.ts
+   65:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  308:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useInteractiveTableLogic.test.ts
+  102:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  161:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  191:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  401:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  446:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  483:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  507:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  522:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  580:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  605:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  634:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  664:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  690:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  719:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  733:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  759:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  784:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  792:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  838:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  911:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  939:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/usePredictionLogic.test.ts
+   50:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   56:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  115:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  148:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  178:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  202:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  220:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  229:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  267:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  284:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  303:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  330:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  356:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useQuizLogic.test.ts
+  53:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useReflectionWorkflow.test.ts
+   37:70  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  121:71  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  205:71  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  215:71  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  227:72  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  237:71  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  250:71  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useSectionProgress.test.ts
+   44:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  129:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  144:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  184:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  243:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useStyleCheck.test.ts
+  17:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useTestingLogic.test.ts
+  544:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  812:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useInteractiveTableLogic.ts
+  107:19  warning  Unexpected any. Specify a different type                                                                          @typescript-eslint/no-explicit-any
+  209:5   warning  React Hook useCallback has a missing dependency: 'libraryCode'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/usePredictionLogic.ts
+  145:5  warning  React Hook useCallback has a missing dependency: 'libraryCode'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useStoreCoordination.ts
+  57:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  59:38  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  60:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  60:68  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  61:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  62:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  63:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  64:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTestingLogic.ts
+  16:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  17:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  18:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTurtleTestDisplay.ts
+  114:6  warning  React Hook useMemo has a missing dependency: 'courseId'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/useTurtleTesting.ts
+  216:5  warning  React Hook useCallback has a missing dependency: 'functionToTest'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/apiService.test.ts
+  44:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/dataLoader.test.ts
+   39:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  145:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  153:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/localStorageUtils.test.ts
+  220:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/apiService.ts
+  151:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  154:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/pyodideUtils.ts
+   4:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   5:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  10:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  11:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  12:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/LessonPage.tsx
+  359:68  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  361:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  362:61  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/pages/student/UnitPage.tsx
+  103:6  warning  React Hook useEffect has a missing dependency: 'courseId'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/__tests__/progressStore.test.ts
+  45:34  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/progressStore.ts
+  32:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/test-utils.tsx
+   6:7  warning  Fast refresh only works when a file only exports components. Move your component(s) to a separate file  react-refresh/only-export-components
+  17:1  warning  This rule can't verify that `export *` only exports components                                          react-refresh/only-export-components
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/types/apiServiceTypes.ts
+   62:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  123:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  134:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/types/data.ts
+  293:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  294:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  355:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  371:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/types/pyodide.d.ts
+  10:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  10:74  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  23:15  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  23:23  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  25:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 132 problems (0 errors, 132 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

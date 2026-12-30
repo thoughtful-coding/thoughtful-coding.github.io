@@ -1,0 +1,1303 @@
+[vite-plugin-static-copy] Error: No file was found to copy on courses/thoughtful-python-intro src.
+
+ RUN  v3.2.7 /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io
+
+stderr | src/lib/__tests__/apiService.test.ts > apiService > getUserProgress > should throw an ApiError on a failed request
+API returned error response without valid errorCode field (status 400): { message: 'Bad Request', errorCode: 'INVALID_INPUT' }
+
+stderr | src/lib/__tests__/apiService.test.ts > apiService > getUserProgress > should throw an ApiError on a failed request
+API returned error response without valid errorCode field (status 400): { message: 'Bad Request', errorCode: 'INVALID_INPUT' }
+
+stderr | src/lib/__tests__/apiService.test.ts > apiService > Error Response Validation (API v1.3.0+) > should normalize error responses without valid errorCode
+API returned error response without valid errorCode field (status 400): { message: 'Legacy error without errorCode', someOtherField: 'data' }
+
+ ✓ src/lib/__tests__/apiService.test.ts (29 tests | 1 skipped) 29ms
+stdout | src/hooks/__tests__/useTestingLogic.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/hooks/__tests__/useInteractiveTableLogic.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useTestingLogic.test.ts (32 tests) 70ms
+ ✓ src/hooks/__tests__/useInteractiveTableLogic.test.ts (33 tests) 69ms
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/stores/__tests__/progressStore.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > completeSection > should optimistically update local state and sync with the server for an authenticated user
+[ProgressStore] Optimistically completed unit-1/lesson-1/sec-1 locally with 1 attempts.
+[ProgressStore] Syncing: unit-1/lesson-1/sec-1
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > completeSection > should optimistically update local state and sync with the server for an authenticated user
+[ProgressStore] Synced: unit-1/lesson-1/sec-1.
+[ProgressStore] Setting/Merging from server: { completion: { 'unit-1': { 'lesson-1': [Object] } } }
+[ProgressStore] Local state updated with server data.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > completeSection > should add the action to the offline queue if the user is offline
+[ProgressStore] Optimistically completed unit-1/lesson-1/sec-1 locally with 1 attempts.
+[ProgressStore] Offline. Queuing: unit-1/lesson-1/sec-1
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > completeSection > should only update locally for an anonymous user
+[ProgressStore] Optimistically completed unit-1/lesson-1/sec-1 locally with 1 attempts.
+[ProgressStore] Anonymous user. Local update done.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > processOfflineQueue > should sync queued actions to the server when online
+[ProgressStore] Synced offline queue to server.
+[ProgressStore] Setting/Merging from server: { completion: { 'unit-1': { 'lesson-1': [Object] } } }
+[ProgressStore] Local state updated with server data.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > setServerProgress > merges server completion data into local state
+[ProgressStore] Setting/Merging from server: { completion: { 'unit-1': { 'lesson-1': [Object] } } }
+[ProgressStore] Local state updated with server data.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > setServerProgress > preserves existing local completions not present in server data
+[ProgressStore] Setting/Merging from server: { completion: { 'unit-1': { 'lesson-1': [Object] } } }
+[ProgressStore] Local state updated with server data.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > setServerProgress > removes offline queue items now confirmed by server
+[ProgressStore] Setting/Merging from server: { completion: { 'unit-1': { 'lesson-1': [Object] } } }
+[ProgressStore] Local state updated with server data.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > setServerProgress > keeps offline queue items not yet confirmed by server
+[ProgressStore] Setting/Merging from server: { completion: { 'unit-1': { 'lesson-1': [Object] } } }
+[ProgressStore] Local state updated with server data.
+
+stderr | src/stores/__tests__/progressStore.test.ts > progressStore > resetLessonProgress > removes a lesson's completions from state
+[ProgressStore] Local reset for lesson unit-1/lesson-1.
+
+stderr | src/stores/__tests__/progressStore.test.ts > progressStore > resetLessonProgress > removes matching items from the offline queue
+[ProgressStore] Local reset for lesson unit-1/lesson-1.
+
+stderr | src/stores/__tests__/progressStore.test.ts > progressStore > resetLessonProgress > cleans up empty unit object after removing last lesson
+[ProgressStore] Local reset for lesson unit-1/lesson-1.
+
+stderr | src/stores/__tests__/progressStore.test.ts > progressStore > resetAllProgress > clears all completion, draft, and attempt counter state
+[ProgressStore] Local reset for all progress.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > mergeDraftsAfterLogin > uses modified anonymous draft over existing authenticated draft
+[ProgressStore] Using anonymous draft for unit-1/lesson-1/sec-1
+[ProgressStore] Drafts merged after login.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > mergeDraftsAfterLogin > merges unmodified anonymous draft when no authenticated draft exists
+[ProgressStore] Drafts merged after login.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > mergeDraftsAfterLogin > keeps authenticated draft when anonymous draft is not modified
+[ProgressStore] Drafts merged after login.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > mergeAttemptCountersAfterLogin > uses the maximum of anonymous and authenticated counter values
+[ProgressStore] Merged attempt counter for unit-1/lesson-1/sec-1: 5
+[ProgressStore] Attempt counters merged after login.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > mergeAttemptCountersAfterLogin > adopts anonymous counter when no authenticated counter exists
+[ProgressStore] Merged attempt counter for unit-1/lesson-1/sec-1: 3
+[ProgressStore] Attempt counters merged after login.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > extractAnonymousCompletions > returns empty array when no anonymous data is in localStorage
+[ProgressStore] Extracted 0 anonymous completions.
+
+stdout | src/stores/__tests__/progressStore.test.ts > progressStore > extractAnonymousCompletions > parses and returns completions from localStorage
+[ProgressStore] Extracted 1 anonymous completions.
+
+stderr | src/stores/__tests__/progressStore.test.ts > progressStore > extractAnonymousCompletions > returns empty array when localStorage data is invalid JSON
+[ProgressStore] Failed to parse anonymous progress SyntaxError: Unexpected token 'o', "not-valid-json" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at Object.extractAnonymousCompletions (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/progressStore.ts:544:26)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/stores/__tests__/progressStore.test.ts:563:18
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+
+ ✓ src/stores/__tests__/progressStore.test.ts (27 tests) 32ms
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/CoverageSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/FillInSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/FillInSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/FillInSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/FillInSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/FillInSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/FillInSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/FillInSection.test.tsx > FillInSection > text blanks > does not show success feedback until 'Check Answers' is clicked
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx > CoverageSection > should call runRow when a user clicks the 'Run' button
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stderr | src/components/sections/__tests__/CoverageSection.test.tsx > CoverageSection > should call runRow when a user clicks the 'Run' button
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx > CoverageSection > should call runRow when a user clicks the 'Run' button
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx > CoverageSection > should call runRow when a user clicks the 'Run' button
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx > CoverageSection > should apply the 'complete' style to the progress bar when the section is complete
+[ProgressStore] Optimistically completed unit-1/lesson-1/cov-1 locally with 1 attempts.
+[ProgressStore] Anonymous user. Local update done.
+
+ ✓ src/hooks/__tests__/useDebuggerLogic.test.ts (14 tests) 45ms
+ ✓ src/components/sections/__tests__/CoverageSection.test.tsx (12 tests) 604ms
+ ✓ src/components/sections/__tests__/FillInSection.test.tsx (19 tests) 1227ms
+stdout | src/hooks/__tests__/useEnhancedPRIMM.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useEnhancedPRIMM.test.ts (17 tests) 49ms
+stdout | src/components/sections/__tests__/RefactorSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/RefactorSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/RefactorSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/RefactorSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/RefactorSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/RefactorSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/RefactorSection.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/RefactorSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/lib/__tests__/fillInLogic.test.ts (48 tests) 14ms
+stdout | src/hooks/__tests__/usePredictionLogic.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/usePredictionLogic.test.ts (13 tests) 42ms
+stdout | src/hooks/__tests__/useInteractiveExample.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useInteractiveExample.test.ts (17 tests) 40ms
+ ✓ src/components/sections/__tests__/RefactorSection.test.tsx (15 tests) 1446ms
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > MultipleChoiceSection
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > MultipleChoiceSection > calls the handleOptionChange and handleSubmit actions from its hook on user interaction
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > MultipleChoiceSection > calls the handleOptionChange and handleSubmit actions from its hook on user interaction
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > clearAllAnonymousData > should remove only anonymous data, leaving user-specific data intact
+Clearing anonymous data. Keys to remove: [ 'anonymous_anonKey1' ]
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > MultipleChoiceSection > calls the handleOptionChange and handleSubmit actions from its hook on user interaction
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stderr | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > loadProgress - edge cases > should return null for malformed JSON in storage
+Error loading progress from localStorage for subKey "test-progress" (User: user-123): SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3)
+    at JSON.parse (<anonymous>)
+    at loadProgress (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/localStorageUtils.ts:51:17)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/localStorageUtils.test.ts:192:22
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+stderr | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > loadProgress - edge cases > should return null when storage throws an error
+Error loading progress from localStorage for subKey "test-progress" (User: user-123): Error: Storage error
+    at Object.localStorage.getItem (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/localStorageUtils.test.ts:200:15)
+    at loadProgress (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/localStorageUtils.ts:47:36)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/localStorageUtils.test.ts:203:22
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+stdout | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > clearAllAnonymousData - edge cases > should handle clearing multiple anonymous keys
+Clearing anonymous data. Keys to remove: [
+  'anonymous_key0',
+  'anonymous_key1',
+  'anonymous_key2',
+  'anonymous_key3',
+  'anonymous_key4',
+  'anonymous_key5',
+  'anonymous_key6',
+  'anonymous_key7',
+  'anonymous_key8',
+  'anonymous_key9'
+]
+
+stdout | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > clearAllAnonymousData - edge cases > should only clear keys with exact anonymous placeholder prefix
+Clearing anonymous data. Keys to remove: [ 'anonymous_key' ]
+
+ ✓ src/lib/__tests__/localStorageUtils.test.ts (22 tests) 14ms
+ ✓ src/components/sections/__tests__/MultipleChoiceSection.test.tsx (8 tests) 289ms
+ ✓ src/hooks/__tests__/useActiveTestSuite.test.ts (10 tests) 53ms
+stdout | src/hooks/__tests__/useSectionProgress.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useSectionProgress.test.ts (13 tests) 42ms
+stdout | src/hooks/__tests__/useReflectionWorkflow.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stderr | src/lib/__tests__/pyodideUtils.test.ts > pyodideUtils > parseTestResults > should throw an error if the result markers are not found
+Test result markers not found in output: This output is missing the markers.
+
+stderr | src/lib/__tests__/pyodideUtils.test.ts > pyodideUtils > parseTestResults > should throw an error if the JSON between the markers is malformed
+Failed to parse test results JSON: SyntaxError: Expected double-quoted property name in JSON at position 18 (line 1 column 19)
+    at JSON.parse (<anonymous>)
+    at parseTestResults (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/pyodideUtils.ts:183:27)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/pyodideUtils.test.ts:101:20
+    at Proxy.assertThrows (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:2767:5)
+    at Proxy.methodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1686:25)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1088:12)
+    at Proxy.overwritingMethodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1735:33)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1420:16)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1029:14)
+    at Proxy.methodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1686:25)
+Raw JSON string was: { "key": "value", }
+
+stderr | src/lib/__tests__/pyodideUtils.test.ts > pyodideUtils > parseTestResults > should throw an error if parsed result is neither array nor error object
+Failed to parse test results JSON: Error: Parsed test result is not an array or a recognized error object.
+    at parseTestResults (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/pyodideUtils.ts:192:13)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/pyodideUtils.test.ts:141:20
+    at Proxy.assertThrows (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:2767:5)
+    at Proxy.methodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1686:25)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1088:12)
+    at Proxy.overwritingMethodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1735:33)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1420:16)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1029:14)
+    at Proxy.methodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1686:25)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/pyodideUtils.test.ts:141:49
+Raw JSON string was: "just a string"
+
+stderr | src/lib/__tests__/pyodideUtils.test.ts > pyodideUtils > parseTestResults > should throw an error if parsed result is null
+Failed to parse test results JSON: Error: Parsed test result is not an array or a recognized error object.
+    at parseTestResults (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/pyodideUtils.ts:192:13)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/pyodideUtils.test.ts:153:20
+    at Proxy.assertThrows (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:2767:5)
+    at Proxy.methodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1686:25)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1088:12)
+    at Proxy.overwritingMethodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1735:33)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1420:16)
+    at Proxy.<anonymous> (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/expect/dist/index.js:1029:14)
+    at Proxy.methodWrapper (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/chai/index.js:1686:25)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/pyodideUtils.test.ts:153:49
+Raw JSON string was: null
+
+ ✓ src/lib/__tests__/pyodideUtils.test.ts (21 tests) 12ms
+stderr | src/hooks/__tests__/useReflectionWorkflow.test.ts > useReflectionWorkflow > fetchAndUpdateHistory > sets fetchError when API call fails
+Failed to fetch reflection draft history: Error: Network error
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useReflectionWorkflow.test.ts:251:42
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/ReflectionSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+ ✓ src/hooks/__tests__/useReflectionWorkflow.test.ts (16 tests) 485ms
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/ReflectionSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx > ReflectionSection
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/lib/__tests__/difficultyCalculator.test.ts (11 tests) 6ms
+stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx > NonCodingReflectionSection > renders the topic as the prompt and never a code editor
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx > NonCodingReflectionSection > renders the topic as the prompt and never a code editor
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx > NonCodingReflectionSection > keeps Submit disabled until minLength is reached
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stderr | src/components/sections/__tests__/ReflectionSection.test.tsx > ReflectionSection > shows phrase indicator in inactive state initially
+An update to ReflectionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ReflectionSection inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/sections/__tests__/NonCodingReflectionSection.test.tsx (10 tests) 312ms
+stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/PRIMMSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/PRIMMSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/sections/__tests__/PRIMMSection.test.tsx (6 tests) 427ms
+ ✓ src/components/sections/__tests__/ReflectionSection.test.tsx (8 tests) 2304ms
+   ✓ ReflectionSection > activates phrase indicator when magic phrase is typed  350ms
+   ✓ ReflectionSection > phrase indicator is case-insensitive  303ms
+   ✓ ReflectionSection > deactivates phrase indicator when phrase is removed  550ms
+stderr | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx > ReviewClassProgressView > displays an error message if fetching progress fails
+Failed to fetch class progress for unit unit-1: Error: API Failure
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/instructor/__tests__/ReviewClassProgressView.test.tsx:255:7
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runFiles (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1787:3)
+
+ ✓ src/components/instructor/__tests__/ReviewClassProgressView.test.tsx (3 tests) 256ms
+stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/MultipleSelectionSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+ ✓ src/hooks/__tests__/useQuizLogic.test.ts (7 tests) 35ms
+stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx > MultipleSelectionSection > calls handleOptionChange and handleSubmit from its hook on user interaction
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/MultipleSelectionSection.test.tsx > MultipleSelectionSection > calls handleOptionChange and handleSubmit from its hook on user interaction
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx > MultipleSelectionSection > calls handleOptionChange and handleSubmit from its hook on user interaction
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/sections/__tests__/MultipleSelectionSection.test.tsx (6 tests) 290ms
+stdout | src/components/sections/__tests__/TestingSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/TestingSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/TestingSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/TestingSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/TestingSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/TestingSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/TestingSection.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/TestingSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/TestingSection.test.tsx > TestingSection > displays passing test results and completion message
+[ProgressStore] Optimistically completed unit-1/lesson-1/test-1 locally with 1 attempts.
+[ProgressStore] Anonymous user. Local update done.
+[ProgressStore] Section unit-1/lesson-1/test-1 already complete locally.
+[ProgressStore] Section unit-1/lesson-1/test-1 already complete locally.
+
+ ✓ src/components/sections/__tests__/TestingSection.test.tsx (6 tests) 488ms
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx (3 tests) 241ms
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/PredictionSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should call handleUserInputChange when a user types in a prediction
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should call handleUserInputChange when a user types in a prediction
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should call handleUserInputChange when a user types in a prediction
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/stores/__tests__/authStore.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/stores/__tests__/authStore.test.tsx (3 tests) 10ms
+stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should apply the 'complete' style to the progress bar when the section is complete
+[ProgressStore] Optimistically completed unit-1/lesson-1/pred-1 locally with 1 attempts.
+[ProgressStore] Anonymous user. Local update done.
+
+ ✓ src/components/sections/__tests__/PredictionSection.test.tsx (5 tests) 426ms
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx > ReviewStudentDetailView > fetches and displays student progress details
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stderr | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx > ReviewStudentDetailView > fetches and displays student progress details
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx > ReviewStudentDetailView > fetches and displays student progress details
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx > ReviewStudentDetailView > fetches and displays student progress details
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx (4 tests) 198ms
+ ✓ src/components/instructor/__tests__/StatsBadge.test.tsx (16 tests) 66ms
+stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx (3 tests) 265ms
+stdout | src/lib/__tests__/dataLoader.test.ts
+Loading courses from course.ts files...
+
+stderr | src/lib/__tests__/dataLoader.test.ts
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/lib/__tests__/dataLoader.test.ts
+Loaded course: Getting Started (getting-started)
+
+stdout | src/lib/__tests__/dataLoader.test.ts > dataLoader - Pure Logic Functions > getRequiredSectionsForLesson > should return a list of IDs for all sections except 'Information'
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/lib/__tests__/dataLoader.test.ts
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/lib/__tests__/dataLoader.test.ts
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+ ✓ src/lib/__tests__/dataLoader.test.ts (12 tests) 6ms
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stderr | src/components/instructor/__tests__/ReviewByStudentView.test.tsx > ReviewByStudentView > shows placeholder until student is selected
+An update to ReviewByStudentView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ReviewByStudentView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/instructor/__tests__/ReviewByStudentView.test.tsx > ReviewByStudentView > shows student options in dropdown
+An update to ReviewByStudentView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ReviewByStudentView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/instructor/__tests__/ReviewByStudentView.test.tsx > ReviewByStudentView > shows 'All Courses' option in course dropdown
+An update to ReviewByStudentView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ReviewByStudentView inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/instructor/__tests__/ReviewByStudentView.test.tsx (6 tests) 224ms
+ ✓ src/hooks/__tests__/useCourseStudentSelection.test.ts (7 tests) 27ms
+stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx > RenderReflectionVersions > expands a closed version when its summary is clicked
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stderr | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx > RenderReflectionVersions > expands a closed version when its summary is clicked
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx > RenderReflectionVersions > expands a closed version when its summary is clicked
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx > RenderReflectionVersions > expands a closed version when its summary is clicked
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx (7 tests) 174ms
+ ✓ src/contexts/__tests__/PyodideLibraryCode.test.tsx (5 tests) 3ms
+stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/DebuggerSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/DebuggerSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useStyleCheck.test.ts (13 tests) 39ms
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/MatchingSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/MatchingSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/sections/__tests__/DebuggerSection.test.tsx (3 tests) 377ms
+ ✓ src/components/sections/__tests__/MatchingSection.test.tsx (4 tests) 120ms
+ ✓ src/hooks/__tests__/useCourseUnitSelection.test.ts (6 tests) 27ms
+stdout | src/App.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/App.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/App.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/App.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/App.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/App.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/App.test.tsx
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/lib/__tests__/turtleRenderer.test.ts (13 tests) 7ms
+stdout | src/App.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx > RenderPrimmActivity > renders all details of a complete PRIMM submission
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+ ✓ src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx (3 tests) 198ms
+stdout | unknown test
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | unknown test
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | src/App.test.tsx > App Component > Routing > should display an error for a non-existent course
+Starting Pyodide initialization sequence...
+Creating Pyodide script element...
+Appended Pyodide script to head.
+
+stderr | src/App.test.tsx > App Component > Routing > should display an error for a non-existent course
+Error: Not implemented: window.scrollTo
+    at module.exports (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/Window.js:960:7
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/ScrollToTop.tsx:8:12
+    at Object.react_stack_bottom_frame (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11) undefined
+
+stderr | src/App.test.tsx > App Component > State-driven UI > should display AuthOverlay when isLoggingIn is true
+Error: Not implemented: window.scrollTo
+    at module.exports (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/Window.js:960:7
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/ScrollToTop.tsx:8:12
+    at Object.react_stack_bottom_frame (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11) undefined
+
+stderr | src/App.test.tsx > App Component > State-driven UI > should display AuthOverlay when isLoggingIn is true
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx (3 tests) 170ms
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stderr | src/App.test.tsx > App Component > State-driven UI > should display AuthOverlay when isLoggingOut is true
+Error: Not implemented: window.scrollTo
+    at module.exports (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/Window.js:960:7
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/ScrollToTop.tsx:8:12
+    at Object.react_stack_bottom_frame (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11) undefined
+
+stderr | src/App.test.tsx > App Component > State-driven UI > should display AuthOverlay when isLoggingOut is true
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/App.test.tsx > App Component > State-driven UI > should display the SessionExpiredModal when sessionHasExpired is true
+Error: Not implemented: window.scrollTo
+    at module.exports (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/Window.js:960:7
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/ScrollToTop.tsx:8:12
+    at Object.react_stack_bottom_frame (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11) undefined
+
+stderr | src/App.test.tsx > App Component > State-driven UI > should display the SessionExpiredModal when sessionHasExpired is true
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/App.test.tsx > App Component > Theme Handling > should apply the correct theme class to the root element
+Error: Not implemented: window.scrollTo
+    at module.exports (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/jsdom/lib/jsdom/browser/Window.js:960:7
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/ScrollToTop.tsx:8:12
+    at Object.react_stack_bottom_frame (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+    at commitHookPassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+    at recursivelyTraversePassiveMountEffects (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+    at commitPassiveMountOnFiber (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:16898:11) undefined
+
+stderr | src/App.test.tsx > App Component > Theme Handling > should apply the correct theme class to the root element
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to CoursesHomePage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/App.test.tsx (5 tests) 158ms
+stderr | src/components/content_blocks/__tests__/VideoBlock.test.tsx > VideoBlock > renders an error message for a completely invalid URL string
+Invalid URL passed to VideoBlock: this-is-not-a-url TypeError: Invalid URL: this-is-not-a-url
+    at new URLImpl (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/whatwg-url/lib/URL-impl.js:20:13)
+    at Object.exports.setup (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/whatwg-url/lib/URL.js:54:12)
+    at new URL (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/whatwg-url/lib/URL.js:115:22)
+    at getEmbedUrl (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/content_blocks/VideoBlock.tsx:12:25)
+    at VideoBlock (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/components/content_blocks/VideoBlock.tsx:68:20)
+    at Object.react_stack_bottom_frame (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20)
+    at renderWithHooks (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22)
+    at updateFunctionComponent (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19)
+    at beginWork (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18)
+    at runWithFiberInDEV (/home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+
+ ✓ src/components/content_blocks/__tests__/VideoBlock.test.tsx (7 tests) 117ms
+ ✓ src/lib/__tests__/quizFeedback.test.ts (10 tests) 4ms
+stderr | src/components/content_blocks/__tests__/ContentRenderer.test.tsx > ContentRenderer > should render a fallback message for an unknown block type
+Unknown content block kind: { kind: 'unsupported_kind' }
+
+ ✓ src/components/content_blocks/__tests__/ContentRenderer.test.tsx (2 tests) 42ms
+stdout | src/hooks/__tests__/useAuthHandlers.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stderr | src/hooks/__tests__/useAuthHandlers.test.ts > useAuthHandlers > handleLoginSuccess > does not call login when credential is missing
+Login failed: No credential returned from Google.
+
+stderr | src/hooks/__tests__/useAuthHandlers.test.ts > useAuthHandlers > handleLoginSuccess > does not throw when login rejects
+Login process failed: Error: server error
+    at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useAuthHandlers.test.ts:43:35
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:155:11
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:752:26
+    at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1897:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1863:10)
+    at runTest (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1574:12)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+    at runSuite (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/@vitest/runner/dist/chunk-hooks.js:1729:8)
+
+stderr | src/hooks/__tests__/useAuthHandlers.test.ts > useAuthHandlers > handleLoginError > does not throw
+Google Login Failed
+
+ ✓ src/hooks/__tests__/useAuthHandlers.test.ts (7 tests) 41ms
+stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+ ✓ src/components/content_blocks/__tests__/ImageBlock.test.tsx (4 tests) 91ms
+stdout | unknown test
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | unknown test
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+stdout | src/components/sections/__tests__/ObservationSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/ObservationSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/ObservationSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/ObservationSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/ObservationSection.test.tsx
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | src/components/sections/__tests__/ObservationSection.test.tsx
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+ ✓ src/components/sections/__tests__/ObservationSection.test.tsx (1 test) 106ms
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/stores/__tests__/storeCoordination.test.ts (5 tests) 5ms
+stdout | src/components/sections/__tests__/InformationSection.test.tsx
+Loading courses from course.ts files...
+
+stderr | src/components/sections/__tests__/InformationSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/InformationSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stdout | src/components/sections/__tests__/InformationSection.test.tsx > InformationSection
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+ ✓ src/components/sections/__tests__/InformationSection.test.tsx (2 tests) 149ms
+stdout | unknown test
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | unknown test
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/content_blocks/__tests__/CodeBlock.test.tsx (1 test) 34ms
+ ✓ src/components/content_blocks/__tests__/TextBlock.test.tsx (2 tests) 83ms
+ ✓ src/stores/__tests__/themeStore.test.tsx (2 tests) 3ms
+ ✓ src/components/__tests__/Footer.test.tsx (1 test) 33ms
+
+ Test Files  57 passed (57)
+      Tests  587 passed | 1 skipped (588)
+   Start at  18:42:31
+   Duration  19.66s (transform 2.05s, setup 2.46s, collect 11.71s, tests 12.13s, environment 19.21s, prepare 3.49s)
+
