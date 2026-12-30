@@ -11,15 +11,15 @@ API returned error response without valid errorCode field (status 400): { messag
 stderr | src/lib/__tests__/apiService.test.ts > apiService > Error Response Validation (API v1.3.0+) > should normalize error responses without valid errorCode
 API returned error response without valid errorCode field (status 400): { message: 'Legacy error without errorCode', someOtherField: 'data' }
 
- ✓ src/lib/__tests__/apiService.test.ts (29 tests | 1 skipped) 35ms
-stdout | src/hooks/__tests__/useInteractiveTableLogic.test.ts
-[ProgressStore] Rehydrated. Offline queue: 0
-
 stdout | src/hooks/__tests__/useTestingLogic.test.ts
 [ProgressStore] Rehydrated. Offline queue: 0
 
- ✓ src/hooks/__tests__/useTestingLogic.test.ts (32 tests) 109ms
- ✓ src/hooks/__tests__/useInteractiveTableLogic.test.ts (33 tests) 113ms
+ ✓ src/lib/__tests__/apiService.test.ts (29 tests | 1 skipped) 28ms
+stdout | src/hooks/__tests__/useInteractiveTableLogic.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useTestingLogic.test.ts (32 tests) 64ms
+ ✓ src/hooks/__tests__/useInteractiveTableLogic.test.ts (33 tests) 80ms
 stdout | src/components/sections/__tests__/CoverageSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -113,20 +113,9 @@ stderr | src/stores/__tests__/progressStore.test.ts > progressStore > extractAno
     at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20
     at new Promise (<anonymous>)
 
- ✓ src/stores/__tests__/progressStore.test.ts (27 tests) 49ms
+ ✓ src/stores/__tests__/progressStore.test.ts (27 tests) 36ms
 stdout | src/components/sections/__tests__/CoverageSection.test.tsx
 Loading courses from course.ts files...
-
-stdout | src/components/sections/__tests__/CoverageSection.test.tsx
-Loaded course: Getting Started (getting-started)
-
-stderr | src/components/sections/__tests__/CoverageSection.test.tsx
-No course.ts manifest found for thoughtful-python-intro
-No course.ts manifest found for thoughtful-python-intermediate
-No course.ts manifest found for thoughtful-pulm-crit
-
-stdout | src/components/sections/__tests__/CoverageSection.test.tsx
-Loaded course: End-to-End Tests (end-to-end-tests)
 
 stdout | src/components/sections/__tests__/FillInSection.test.tsx
 Loading courses from course.ts files...
@@ -139,7 +128,18 @@ No course.ts manifest found for thoughtful-python-intro
 No course.ts manifest found for thoughtful-python-intermediate
 No course.ts manifest found for thoughtful-pulm-crit
 
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stderr | src/components/sections/__tests__/CoverageSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
 stdout | src/components/sections/__tests__/FillInSection.test.tsx
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+stdout | src/components/sections/__tests__/CoverageSection.test.tsx
 Loaded course: End-to-End Tests (end-to-end-tests)
 
 stdout | src/components/sections/__tests__/FillInSection.test.tsx
@@ -150,7 +150,7 @@ Unit directory "01_instructor_basics" specified in getting-started/units.ts but 
 Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
 
-stdout | src/components/sections/__tests__/FillInSection.test.tsx
+stdout | src/components/sections/__tests__/FillInSection.test.tsx > FillInSection > text blanks > does not show success feedback until 'Check Answers' is clicked
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
@@ -170,11 +170,13 @@ stdout | src/components/sections/__tests__/CoverageSection.test.tsx > CoverageSe
 [ProgressStore] Optimistically completed unit-1/lesson-1/cov-1 locally with 1 attempts.
 [ProgressStore] Anonymous user. Local update done.
 
- ✓ src/components/sections/__tests__/CoverageSection.test.tsx (12 tests) 594ms
-   ✓ CoverageSection (12)
-     ✓ should render the initial state correctly 304ms
- ✓ src/hooks/__tests__/useDebuggerLogic.test.ts (14 tests) 53ms
- ✓ src/components/sections/__tests__/FillInSection.test.tsx (19 tests) 1242ms
+ ✓ src/components/sections/__tests__/CoverageSection.test.tsx (12 tests) 556ms
+ ✓ src/hooks/__tests__/useDebuggerLogic.test.ts (14 tests) 64ms
+ ✓ src/components/sections/__tests__/FillInSection.test.tsx (19 tests) 1066ms
+stdout | src/hooks/__tests__/useEnhancedPRIMM.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useEnhancedPRIMM.test.ts (17 tests) 48ms
 stdout | src/components/sections/__tests__/RefactorSection.test.tsx
 Loading courses from course.ts files...
 
@@ -204,23 +206,33 @@ Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 stdout | src/components/sections/__tests__/RefactorSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
-stdout | src/hooks/__tests__/useEnhancedPRIMM.test.ts
-[ProgressStore] Rehydrated. Offline queue: 0
-
- ✓ src/hooks/__tests__/useEnhancedPRIMM.test.ts (17 tests) 72ms
- ✓ src/lib/__tests__/fillInLogic.test.ts (48 tests) 24ms
-stdout | src/hooks/__tests__/useInteractiveExample.test.ts
-[ProgressStore] Rehydrated. Offline queue: 0
-
+ ✓ src/lib/__tests__/fillInLogic.test.ts (48 tests) 18ms
 stdout | src/hooks/__tests__/usePredictionLogic.test.ts
 [ProgressStore] Rehydrated. Offline queue: 0
 
- ✓ src/hooks/__tests__/usePredictionLogic.test.ts (13 tests) 71ms
- ✓ src/hooks/__tests__/useInteractiveExample.test.ts (17 tests) 80ms
- ✓ src/components/sections/__tests__/RefactorSection.test.tsx (15 tests) 2398ms
-   ✓ RefactorSection (15)
-     ✓ renders title, content, original code, and tab buttons 321ms
-     ✓ shows completion message when all tabs pass 326ms
+ ✓ src/hooks/__tests__/usePredictionLogic.test.ts (13 tests) 50ms
+stdout | src/hooks/__tests__/useInteractiveExample.test.ts
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/hooks/__tests__/useInteractiveExample.test.ts (17 tests) 60ms
+ ✓ src/components/sections/__tests__/RefactorSection.test.tsx (15 tests) 1832ms
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+Loading courses from course.ts files...
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stderr | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > MultipleChoiceSection > calls the handleOptionChange and handleSubmit actions from its hook on user interaction
+Loaded course: End-to-End Tests (end-to-end-tests)
+
 stdout | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > clearAllAnonymousData > should remove only anonymous data, leaving user-specific data intact
 Clearing anonymous data. Keys to remove: [ 'anonymous_anonKey1' ]
 
@@ -267,24 +279,7 @@ Clearing anonymous data. Keys to remove: [
 stdout | src/lib/__tests__/localStorageUtils.test.ts > localStorageUtils > clearAllAnonymousData - edge cases > should only clear keys with exact anonymous placeholder prefix
 Clearing anonymous data. Keys to remove: [ 'anonymous_key' ]
 
- ✓ src/lib/__tests__/localStorageUtils.test.ts (22 tests) 27ms
-stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
-[ProgressStore] Rehydrated. Offline queue: 0
-
-stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
-Loading courses from course.ts files...
-
-stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
-Loaded course: Getting Started (getting-started)
-
-stderr | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
-No course.ts manifest found for thoughtful-python-intro
-No course.ts manifest found for thoughtful-python-intermediate
-No course.ts manifest found for thoughtful-pulm-crit
-
-stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx
-Loaded course: End-to-End Tests (end-to-end-tests)
-
+ ✓ src/lib/__tests__/localStorageUtils.test.ts (22 tests) 16ms
 stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > MultipleChoiceSection > calls the handleOptionChange and handleSubmit actions from its hook on user interaction
 Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
 
@@ -297,12 +292,12 @@ stdout | src/components/sections/__tests__/MultipleChoiceSection.test.tsx > Mult
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/components/sections/__tests__/MultipleChoiceSection.test.tsx (8 tests) 387ms
+ ✓ src/components/sections/__tests__/MultipleChoiceSection.test.tsx (8 tests) 292ms
+ ✓ src/hooks/__tests__/useActiveTestSuite.test.ts (10 tests) 41ms
 stdout | src/hooks/__tests__/useSectionProgress.test.ts
 [ProgressStore] Rehydrated. Offline queue: 0
 
- ✓ src/hooks/__tests__/useActiveTestSuite.test.ts (10 tests) 70ms
- ✓ src/hooks/__tests__/useSectionProgress.test.ts (13 tests) 67ms
+ ✓ src/hooks/__tests__/useSectionProgress.test.ts (13 tests) 36ms
 stdout | src/hooks/__tests__/useReflectionWorkflow.test.ts
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -351,7 +346,7 @@ Failed to parse test results JSON: Error: Parsed test result is not an array or 
     at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/lib/__tests__/pyodideUtils.test.ts:153:49
 Raw JSON string was: null
 
- ✓ src/lib/__tests__/pyodideUtils.test.ts (21 tests) 17ms
+ ✓ src/lib/__tests__/pyodideUtils.test.ts (21 tests) 13ms
 stderr | src/hooks/__tests__/useReflectionWorkflow.test.ts > useReflectionWorkflow > fetchAndUpdateHistory > sets fetchError when API call fails
 Failed to fetch reflection draft history: Error: Network error
     at /home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/src/hooks/__tests__/useReflectionWorkflow.test.ts:251:42
@@ -365,7 +360,7 @@ Failed to fetch reflection draft history: Error: Network error
     at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)
     at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64
 
- ✓ src/hooks/__tests__/useReflectionWorkflow.test.ts (16 tests) 509ms
+ ✓ src/hooks/__tests__/useReflectionWorkflow.test.ts (16 tests) 479ms
 stdout | src/components/sections/__tests__/ReflectionSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -391,7 +386,7 @@ Unit directory "01_instructor_basics" specified in getting-started/units.ts but 
 Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
 
-stdout | src/components/sections/__tests__/ReflectionSection.test.tsx > ReflectionSection > renders initial state and fetches history
+stdout | src/components/sections/__tests__/ReflectionSection.test.tsx > ReflectionSection > enables buttons when user fills all fields
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
@@ -429,7 +424,7 @@ No course.ts manifest found for thoughtful-python-intro
 No course.ts manifest found for thoughtful-python-intermediate
 No course.ts manifest found for thoughtful-pulm-crit
 
-stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx > NonCodingReflectionSection > renders the topic as the prompt and never a code editor
+stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx
 Loaded course: End-to-End Tests (end-to-end-tests)
 
 stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx > NonCodingReflectionSection > keeps Submit disabled until minLength is reached
@@ -444,7 +439,8 @@ stdout | src/components/sections/__tests__/NonCodingReflectionSection.test.tsx >
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/components/sections/__tests__/NonCodingReflectionSection.test.tsx (10 tests) 381ms
+ ✓ src/components/sections/__tests__/NonCodingReflectionSection.test.tsx (10 tests) 217ms
+ ✓ src/components/sections/__tests__/ReflectionSection.test.tsx (8 tests) 1540ms
 stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
 Loading courses from course.ts files...
 
@@ -474,10 +470,6 @@ Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 stdout | src/components/sections/__tests__/PRIMMSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
- ✓ src/components/sections/__tests__/ReflectionSection.test.tsx (8 tests) 1929ms
-   ✓ ReflectionSection (8)
-     ✓ deactivates phrase indicator when phrase is removed 374ms
- ✓ src/components/sections/__tests__/PRIMMSection.test.tsx (6 tests) 517ms
 stdout | src/components/instructor/__tests__/ReviewClassProgressView.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -520,7 +512,8 @@ Failed to fetch class progress for unit unit-1: Error: API Failure
     at runWithTimeout (file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)
     at file:///home/runner/work/thoughtful-coding.github.io/thoughtful-coding.github.io/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64
 
- ✓ src/components/instructor/__tests__/ReviewClassProgressView.test.tsx (3 tests) 321ms
+ ✓ src/components/sections/__tests__/PRIMMSection.test.tsx (6 tests) 345ms
+ ✓ src/components/instructor/__tests__/ReviewClassProgressView.test.tsx (3 tests) 242ms
 stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -550,8 +543,8 @@ stdout | src/components/sections/__tests__/MultipleSelectionSection.test.tsx > M
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/hooks/__tests__/useQuizLogic.test.ts (7 tests) 51ms
- ✓ src/components/sections/__tests__/MultipleSelectionSection.test.tsx (6 tests) 345ms
+ ✓ src/components/sections/__tests__/MultipleSelectionSection.test.tsx (6 tests) 285ms
+ ✓ src/hooks/__tests__/useQuizLogic.test.ts (7 tests) 36ms
 stdout | src/components/sections/__tests__/TestingSection.test.tsx
 Loading courses from course.ts files...
 
@@ -610,6 +603,14 @@ stdout | src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
+stdout | src/components/sections/__tests__/TestingSection.test.tsx > TestingSection > displays passing test results and completion message
+[ProgressStore] Optimistically completed unit-1/lesson-1/test-1 locally with 1 attempts.
+[ProgressStore] Anonymous user. Local update done.
+[ProgressStore] Section unit-1/lesson-1/test-1 already complete locally.
+[ProgressStore] Section unit-1/lesson-1/test-1 already complete locally.
+
+ ✓ src/components/sections/__tests__/TestingSection.test.tsx (6 tests) 393ms
+ ✓ src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx (3 tests) 225ms
 stdout | src/components/sections/__tests__/PredictionSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -627,16 +628,6 @@ No course.ts manifest found for thoughtful-pulm-crit
 stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should render the initial state correctly
 Loaded course: End-to-End Tests (end-to-end-tests)
 
- ✓ src/components/instructor/__tests__/ReviewByAssignmentView.test.tsx (3 tests) 305ms
-stdout | src/components/sections/__tests__/TestingSection.test.tsx > TestingSection > displays passing test results and completion message
-[ProgressStore] Optimistically completed unit-1/lesson-1/test-1 locally with 1 attempts.
-[ProgressStore] Anonymous user. Local update done.
-[ProgressStore] Section unit-1/lesson-1/test-1 already complete locally.
-[ProgressStore] Section unit-1/lesson-1/test-1 already complete locally.
-
- ✓ src/components/sections/__tests__/TestingSection.test.tsx (6 tests) 595ms
-   ✓ TestingSection (6)
-     ✓ renders the initial state with code editor and buttons 312ms
 stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should call handleUserInputChange when a user types in a prediction
 Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
 
@@ -649,27 +640,25 @@ stdout | src/components/sections/__tests__/PredictionSection.test.tsx > Predicti
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
+stdout | src/stores/__tests__/authStore.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+ ✓ src/stores/__tests__/authStore.test.tsx (3 tests) 10ms
 stdout | src/components/sections/__tests__/PredictionSection.test.tsx > PredictionSection > should apply the 'complete' style to the progress bar when the section is complete
 [ProgressStore] Optimistically completed unit-1/lesson-1/pred-1 locally with 1 attempts.
 [ProgressStore] Anonymous user. Local update done.
 
- ✓ src/components/sections/__tests__/PredictionSection.test.tsx (5 tests) 497ms
-   ✓ PredictionSection (5)
-     ✓ should render the initial state correctly 320ms
-stdout | src/stores/__tests__/authStore.test.tsx
-[ProgressStore] Rehydrated. Offline queue: 0
-
+ ✓ src/components/sections/__tests__/PredictionSection.test.tsx (5 tests) 360ms
 stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
- ✓ src/stores/__tests__/authStore.test.tsx (3 tests) 13ms
 stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
 Loading courses from course.ts files...
 
-stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
+stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx > ReviewStudentDetailView > fetches and displays student progress details
 Loaded course: Getting Started (getting-started)
 
-stderr | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx
+stderr | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx > ReviewStudentDetailView > fetches and displays student progress details
 No course.ts manifest found for thoughtful-python-intro
 No course.ts manifest found for thoughtful-python-intermediate
 No course.ts manifest found for thoughtful-pulm-crit
@@ -689,35 +678,8 @@ stdout | src/components/instructor/shared/__tests__/ReviewStudentDetailView.test
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx (4 tests) 287ms
- ✓ src/components/instructor/__tests__/StatsBadge.test.tsx (16 tests) 123ms
-stdout | src/lib/__tests__/dataLoader.test.ts
-Loading courses from course.ts files...
-
-stdout | src/lib/__tests__/dataLoader.test.ts
-Loaded course: Getting Started (getting-started)
-
-stderr | src/lib/__tests__/dataLoader.test.ts
-No course.ts manifest found for thoughtful-python-intro
-No course.ts manifest found for thoughtful-python-intermediate
-No course.ts manifest found for thoughtful-pulm-crit
-
-stdout | src/lib/__tests__/dataLoader.test.ts
-Loaded course: End-to-End Tests (end-to-end-tests)
-
- ✓ src/lib/__tests__/dataLoader.test.ts (12 tests) 12ms
-stdout | unknown test
-Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
-
-stderr | unknown test
-Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
-Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
-Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
-
-stdout | unknown test
-Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
-Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
-
+ ✓ src/components/instructor/shared/__tests__/ReviewStudentDetailView.test.tsx (4 tests) 220ms
+ ✓ src/components/instructor/__tests__/StatsBadge.test.tsx (16 tests) 97ms
 stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
@@ -747,6 +709,34 @@ stdout | src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
+stdout | src/lib/__tests__/dataLoader.test.ts
+Loading courses from course.ts files...
+
+stdout | src/lib/__tests__/dataLoader.test.ts > dataLoader - Pure Logic Functions > getRequiredSectionsForLesson > should return a list of IDs for all sections except 'Information'
+Loaded course: Getting Started (getting-started)
+
+stderr | src/lib/__tests__/dataLoader.test.ts > dataLoader - Pure Logic Functions > getRequiredSectionsForLesson > should return a list of IDs for all sections except 'Information'
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
+
+stdout | src/lib/__tests__/dataLoader.test.ts
+Loaded course: End-to-End Tests (end-to-end-tests)
+
+ ✓ src/lib/__tests__/dataLoader.test.ts (12 tests) 7ms
+stdout | unknown test
+Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
+
+stderr | unknown test
+Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
+Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
+
+stdout | unknown test
+Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
+Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
+
+ ✓ src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx (3 tests) 248ms
 stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
 Loading courses from course.ts files...
 
@@ -773,7 +763,6 @@ stdout | src/components/instructor/__tests__/ReviewByStudentView.test.tsx
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/components/instructor/__tests__/ReviewLearningEntriesView.test.tsx (3 tests) 323ms
 stderr | src/components/instructor/__tests__/ReviewByStudentView.test.tsx > ReviewByStudentView > shows placeholder until student is selected
 An update to ReviewByStudentView inside a test was not wrapped in act(...).
 
@@ -840,7 +829,8 @@ act(() => {
 
 This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
 
- ✓ src/components/instructor/__tests__/ReviewByStudentView.test.tsx (6 tests) 279ms
+ ✓ src/components/instructor/__tests__/ReviewByStudentView.test.tsx (6 tests) 169ms
+ ✓ src/hooks/__tests__/useCourseStudentSelection.test.ts (7 tests) 36ms
 stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx
 Loading courses from course.ts files...
 
@@ -852,7 +842,6 @@ No course.ts manifest found for thoughtful-python-intro
 No course.ts manifest found for thoughtful-python-intermediate
 No course.ts manifest found for thoughtful-pulm-crit
 
- ✓ src/hooks/__tests__/useCourseStudentSelection.test.ts (7 tests) 59ms
 stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx > RenderReflectionVersions > expands a closed version when its summary is clicked
 Loaded course: End-to-End Tests (end-to-end-tests)
 
@@ -868,11 +857,8 @@ stdout | src/components/instructor/shared/__tests__/RenderReflectionVersions.tes
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx (7 tests) 255ms
- ✓ src/contexts/__tests__/PyodideLibraryCode.test.tsx (5 tests) 8ms
-stdout | src/components/sections/__tests__/MatchingSection.test.tsx
-[ProgressStore] Rehydrated. Offline queue: 0
-
+ ✓ src/components/instructor/shared/__tests__/RenderReflectionVersions.test.tsx (7 tests) 203ms
+ ✓ src/contexts/__tests__/PyodideLibraryCode.test.tsx (5 tests) 4ms
 stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
 Loading courses from course.ts files...
 
@@ -903,6 +889,9 @@ stdout | src/components/sections/__tests__/DebuggerSection.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
 stdout | src/components/sections/__tests__/MatchingSection.test.tsx
+[ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/sections/__tests__/MatchingSection.test.tsx
 Loading courses from course.ts files...
 
 stdout | src/components/sections/__tests__/MatchingSection.test.tsx
@@ -928,10 +917,9 @@ stdout | src/components/sections/__tests__/MatchingSection.test.tsx
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/hooks/__tests__/useStyleCheck.test.ts (13 tests) 45ms
- ✓ src/components/sections/__tests__/MatchingSection.test.tsx (4 tests) 173ms
- ✓ src/components/sections/__tests__/DebuggerSection.test.tsx (3 tests) 420ms
- ✓ src/hooks/__tests__/useCourseUnitSelection.test.ts (6 tests) 48ms
+ ✓ src/components/sections/__tests__/DebuggerSection.test.tsx (3 tests) 310ms
+ ✓ src/components/sections/__tests__/MatchingSection.test.tsx (4 tests) 114ms
+ ✓ src/hooks/__tests__/useStyleCheck.test.ts (13 tests) 49ms
 stdout | src/App.test.tsx
 Loading courses from course.ts files...
 
@@ -958,10 +946,11 @@ stdout | src/App.test.tsx
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
+ ✓ src/hooks/__tests__/useCourseUnitSelection.test.ts (6 tests) 30ms
 stdout | src/App.test.tsx
 [ProgressStore] Rehydrated. Offline queue: 0
 
- ✓ src/lib/__tests__/turtleRenderer.test.ts (13 tests) 9ms
+ ✓ src/lib/__tests__/turtleRenderer.test.ts (13 tests) 7ms
 stdout | src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx
 Loading courses from course.ts files...
 
@@ -1002,11 +991,11 @@ act(() => {
 
 This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
 
-Not implemented: Window's scrollTo() method
 stdout | src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx
 Loaded course: End-to-End Tests (end-to-end-tests)
 
- ✓ src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx (3 tests) 209ms
+ ✓ src/components/instructor/shared/__tests__/RenderPrimmActivity.test.tsx (3 tests) 151ms
+Not implemented: Window's scrollTo() method
 stdout | unknown test
 Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
 
@@ -1087,7 +1076,7 @@ act(() => {
 
 This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
 
- ✓ src/App.test.tsx (5 tests) 270ms
+ ✓ src/App.test.tsx (5 tests) 184ms
 stdout | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
 Loading courses from course.ts files...
 
@@ -1110,11 +1099,15 @@ Unit directory "01_instructor_basics" specified in getting-started/units.ts but 
 Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
 
-stdout | src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx
+ ✓ src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx (3 tests) 181ms
+stdout | unknown test
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
- ✓ src/components/instructor/shared/__tests__/RenderFinalLearningEntry.test.tsx (3 tests) 237ms
+stderr | src/components/content_blocks/__tests__/ContentRenderer.test.tsx > ContentRenderer > should render a fallback message for an unknown block type
+Unknown content block kind: { kind: 'unsupported_kind' }
+
+ ✓ src/components/content_blocks/__tests__/ContentRenderer.test.tsx (2 tests) 44ms
 stderr | src/components/content_blocks/__tests__/VideoBlock.test.tsx > VideoBlock > renders an error message for a completely invalid URL string
 Invalid URL passed to VideoBlock: this-is-not-a-url TypeError: Invalid URL
     at new URL (node:internal/url:907:25)
@@ -1131,14 +1124,21 @@ Invalid URL passed to VideoBlock: this-is-not-a-url TypeError: Invalid URL
   input: 'this-is-not-a-url'
 }
 
- ✓ src/components/content_blocks/__tests__/VideoBlock.test.tsx (7 tests) 188ms
-stderr | src/components/content_blocks/__tests__/ContentRenderer.test.tsx > ContentRenderer > should render a fallback message for an unknown block type
-Unknown content block kind: { kind: 'unsupported_kind' }
-
- ✓ src/components/content_blocks/__tests__/ContentRenderer.test.tsx (2 tests) 65ms
+ ✓ src/components/content_blocks/__tests__/VideoBlock.test.tsx (7 tests) 167ms
  ✓ src/lib/__tests__/quizFeedback.test.ts (10 tests) 8ms
 stdout | src/hooks/__tests__/useAuthHandlers.test.ts
 [ProgressStore] Rehydrated. Offline queue: 0
+
+stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+Loading courses from course.ts files...
+
+stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+Loaded course: Getting Started (getting-started)
+
+stderr | src/components/content_blocks/__tests__/ImageBlock.test.tsx
+No course.ts manifest found for thoughtful-python-intro
+No course.ts manifest found for thoughtful-python-intermediate
+No course.ts manifest found for thoughtful-pulm-crit
 
 stderr | src/hooks/__tests__/useAuthHandlers.test.ts > useAuthHandlers > handleLoginSuccess > does not call login when credential is missing
 Login failed: No credential returned from Google.
@@ -1159,22 +1159,11 @@ Login process failed: Error: server error
 stderr | src/hooks/__tests__/useAuthHandlers.test.ts > useAuthHandlers > handleLoginError > does not throw
 Google Login Failed
 
- ✓ src/hooks/__tests__/useAuthHandlers.test.ts (7 tests) 38ms
+ ✓ src/hooks/__tests__/useAuthHandlers.test.ts (7 tests) 35ms
 stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx
-Loading courses from course.ts files...
-
-stdout | src/components/content_blocks/__tests__/ImageBlock.test.tsx > ImageBlock > constructs the correct URL for a local image source
-Loaded course: Getting Started (getting-started)
-
-stderr | src/components/content_blocks/__tests__/ImageBlock.test.tsx > ImageBlock > constructs the correct URL for a local image source
-No course.ts manifest found for thoughtful-python-intro
-No course.ts manifest found for thoughtful-python-intermediate
-No course.ts manifest found for thoughtful-pulm-crit
-
- ✓ src/components/content_blocks/__tests__/ImageBlock.test.tsx (4 tests) 127ms
-stdout | unknown test
 Loaded course: End-to-End Tests (end-to-end-tests)
 
+ ✓ src/components/content_blocks/__tests__/ImageBlock.test.tsx (4 tests) 73ms
 stdout | unknown test
 Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
 
@@ -1201,20 +1190,20 @@ No course.ts manifest found for thoughtful-pulm-crit
 stdout | src/components/sections/__tests__/ObservationSection.test.tsx
 Loaded course: End-to-End Tests (end-to-end-tests)
 
-stdout | src/components/sections/__tests__/ObservationSection.test.tsx > ObservationSection > should render title, content, and pass correct props to CodeExecutor
+stdout | src/components/sections/__tests__/ObservationSection.test.tsx
 Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
 
-stderr | src/components/sections/__tests__/ObservationSection.test.tsx > ObservationSection > should render title, content, and pass correct props to CodeExecutor
+stderr | src/components/sections/__tests__/ObservationSection.test.tsx
 Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
 
- ✓ src/stores/__tests__/storeCoordination.test.ts (5 tests) 10ms
- ✓ src/components/sections/__tests__/ObservationSection.test.tsx (1 test) 151ms
+ ✓ src/components/sections/__tests__/ObservationSection.test.tsx (1 test) 116ms
 stdout | unknown test
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
+ ✓ src/stores/__tests__/storeCoordination.test.ts (5 tests) 7ms
 stdout | src/components/sections/__tests__/InformationSection.test.tsx
 Loading courses from course.ts files...
 
@@ -1229,30 +1218,30 @@ No course.ts manifest found for thoughtful-pulm-crit
 stdout | src/components/sections/__tests__/InformationSection.test.tsx
 Loaded course: End-to-End Tests (end-to-end-tests)
 
- ✓ src/components/sections/__tests__/InformationSection.test.tsx (2 tests) 243ms
-stdout | unknown test
+stdout | src/components/sections/__tests__/InformationSection.test.tsx > InformationSection > should render the title and content from its props
 Loaded unit: The Science of Learning (getting-started/00_science_of_learning)
 
-stderr | unknown test
+stderr | src/components/sections/__tests__/InformationSection.test.tsx > InformationSection > should render the title and content from its props
 Unit directory "01_instructor_basics" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "02_creating_content" specified in getting-started/units.ts but no unit.ts manifest found
 Unit directory "03_power_users" specified in getting-started/units.ts but no unit.ts manifest found
 
+ ✓ src/components/sections/__tests__/InformationSection.test.tsx (2 tests) 161ms
 stdout | unknown test
 Loaded unit: Section End-To-End Testing (end-to-end-tests/00_end_to_end_tests)
 Loaded 2 courses with 2 units. Lesson metadata will be loaded on demand.
 
  ✓ src/components/content_blocks/__tests__/CodeBlock.test.tsx (1 test) 38ms
- ✓ src/components/content_blocks/__tests__/TextBlock.test.tsx (2 tests) 132ms
- ✓ src/stores/__tests__/themeStore.test.tsx (2 tests) 6ms
- ✓ src/components/__tests__/Footer.test.tsx (1 test) 45ms
+ ✓ src/components/content_blocks/__tests__/TextBlock.test.tsx (2 tests) 120ms
+ ✓ src/stores/__tests__/themeStore.test.tsx (2 tests) 5ms
+ ✓ src/components/__tests__/Footer.test.tsx (1 test) 31ms
 
  Test Files  57 passed (57)
       Tests  587 passed | 1 skipped (588)
-   Start at  23:03:56
-   Duration  27.66s (environment 53%, tests 20%, import 15%, setup 8%, transform 4%, worker 1%)
+   Start at  23:13:19
+   Duration  21.08s (environment 53%, tests 20%, import 14%, setup 7%, transform 4%, worker 1%)
 
-Environment  jsdom was created 57 times · 38.91s total, 53% of tracked time
+Environment  jsdom was created 57 times · 29.43s total, 53% of tracked time
              create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
              learn more: https://vitest.dev/guide/improving-performance#test-environments
 
