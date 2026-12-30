@@ -1,43 +1,8 @@
-npm error code ERESOLVE
-npm error ERESOLVE could not resolve
-npm error
-npm error While resolving: thoughtful-python-react@0.0.0
-npm error Found: @vitejs/plugin-react@4.7.0
-npm error node_modules/@vitejs/plugin-react
-npm error   dev @vitejs/plugin-react@"^6.4.0" from the root project
-npm error
-npm error Could not resolve dependency:
-npm error dev @vitejs/plugin-react@"^6.4.0" from the root project
-npm error
-npm error Conflicting peer dependency: vite@8.4.6
-npm error node_modules/vite
-npm error   peer vite@"^8.0.0" from @vitejs/plugin-react@6.4.0
-npm error   node_modules/@vitejs/plugin-react
-npm error     dev @vitejs/plugin-react@"^6.4.0" from the root project
-npm error
-npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
-npm error
-npm error
-npm error For a full report see:
-npm error /home/runner/.npm/_logs/2026-12-30T20_46_01_788Z-eresolve-report.txt
-npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-30T20_46_01_788Z-debug-0.log
-'Log files:
-/home/runner/.npm/_logs/2026-12-30T20_46_01_788Z-debug-0.log
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
 
-# npm resolution error report
+added 466 packages, and audited 467 packages in 8s
 
-While resolving: thoughtful-python-react@0.0.0
-Found: @vitejs/plugin-react@4.7.0
-node_modules/@vitejs/plugin-react
-  dev @vitejs/plugin-react@"^6.4.0" from the root project
+180 packages are looking for funding
+  run `npm fund` for details
 
-Could not resolve dependency:
-dev @vitejs/plugin-react@"^6.4.0" from the root project
-
-Conflicting peer dependency: vite@8.4.6
-node_modules/vite
-  peer vite@"^8.0.0" from @vitejs/plugin-react@6.4.0
-  node_modules/@vitejs/plugin-react
-    dev @vitejs/plugin-react@"^6.4.0" from the root project
-
-Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+found 0 vulnerabilities

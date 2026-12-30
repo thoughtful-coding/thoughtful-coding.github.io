@@ -1,0 +1,6 @@
+
+> thoughtful-python-react@0.0.0 format:check
+> prettier --check "{src,e2e}/**/*.{ts,tsx,js,jsx,json,css,md}"
+
+Checking formatting...
+All matched files use Prettier code style!
