@@ -1,1 +1,0 @@
-npm install -D vite@latest @vitejs/plugin-react@latest vite-plugin-static-copy@latest vitest@latest @vitest/coverage-v8@latest jsdom@latest
