@@ -61,6 +61,9 @@ jobs:
           check typecheck npm run typecheck
           check test npx vitest run
           check build env NODE_ENV=production npm run build
+          node scripts/fetch-courses.js > $R/e2e-setup.txt 2>&1
+          npx playwright install --with-deps chromium >> $R/e2e-setup.txt 2>&1
+          check e2e npx playwright test --project=unauthenticated --grep-invert @flaky --reporter=list
           check outdated npm outdated
           check audit npm audit
           npm ls --depth=0 > $R/versions.txt 2>&1 || true

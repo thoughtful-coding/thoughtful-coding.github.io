@@ -62,7 +62,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.62.1-jammy
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
