@@ -1,11 +1,11 @@
-sha: cc02555  run: 52856442991  Wed Dec 30 22:50:18 UTC 2026
-update-cmd: npm install || { cat ~/.npm/_logs/*eresolve-report.txt 2>/dev/null; exit 1; };
-update: PASS
+sha: c224ead  run: 52856982932  Wed Dec 30 22:54:02 UTC 2026
+install: PASS
 format: PASS
 stylelint: PASS
 lint: PASS
 typecheck: PASS
 test: PASS
 build: PASS
+e2e: FAIL
 outdated: FAIL
 audit: PASS
