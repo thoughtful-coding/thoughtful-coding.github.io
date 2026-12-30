@@ -25,14 +25,17 @@ export default defineConfig({
         ...coursesToCopy.map((course) => ({
           src: course,
           dest: "data",
+          rename: { stripBase: 1 }, // drop "courses/"
         })),
         {
           src: "src/assets/images",
           dest: ".",
+          rename: { stripBase: 2 }, // drop "src/assets/"
         },
         {
           src: "public/404.html",
           dest: ".",
+          rename: { stripBase: 1 }, // drop "public/"
         },
       ],
     }),

@@ -61,11 +61,20 @@ jobs:
           check typecheck npm run typecheck
           check test npx vitest run
           check build env NODE_ENV=production npm run build
+          find dist -maxdepth 4 -type d | sort > $R/dist-tree.txt
           node scripts/fetch-courses.js > $R/e2e-setup.txt 2>&1
           npx playwright install --with-deps chromium >> $R/e2e-setup.txt 2>&1
           check e2e npx playwright test --project=unauthenticated --grep-invert @flaky --reporter=list
           for f in .playwright/test-results/*/error-context.md; do
             [ -f "$f" ] && { echo "=== $f"; cat "$f"; } >> $R/e2e-failures.txt
+          done
+          # Browser console + failed requests from first-retry traces
+          for z in .playwright/test-results/*retry1/trace.zip; do
+            [ -f "$z" ] || continue
+            echo "=== $z" >> $R/e2e-console.txt
+            unzip -p "$z" '*.trace' '*.network' 2>/dev/null \
+              | grep -E '"type":"console"|"status":(4|5)[0-9][0-9]|pageerror' \
+              | cut -c1-600 >> $R/e2e-console.txt
           done
           check outdated npm outdated
           check audit npm audit
