@@ -198,7 +198,8 @@ export function parseTestResults(
       throw new Error(
         `Failed to parse test results from Python output. ${
           e instanceof Error ? e.message : ""
-        }`
+        }`,
+        { cause: e }
       );
     }
   }
