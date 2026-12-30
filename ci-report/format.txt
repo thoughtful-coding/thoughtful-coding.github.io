@@ -1,5 +1,0 @@
-
-> thoughtful-python-react@0.0.0 format:check
-> prettier --check "{src,e2e}/**/*.{ts,tsx,js,jsx,json,css,md}"
-
-sh: 1: prettier: not found

@@ -1,11 +1,3 @@
-sha: 629b7ef  run: 52822508732  Wed Dec 30 19:22:18 UTC 2026
-update-cmd: npm install -D vite@latest @vitejs/plugin-react@latest vite-plugin-static-copy@latest vitest@latest @vitest/coverage-v8@latest jsdom@latest;
+sha: 096854d  run: 52836645909  Wed Dec 30 20:46:01 UTC 2026
+update-cmd: npm install || { cat ~/.npm/_logs/*eresolve-report.txt 2>/dev/null; exit 1; };
 update: FAIL
-format: FAIL
-stylelint: FAIL
-lint: FAIL
-typecheck: FAIL
-test: FAIL
-build: FAIL
-outdated: FAIL
-audit: FAIL
