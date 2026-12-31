@@ -1,5 +1,6 @@
 # Runs checks on chore/** branches and commits results to ci-report/ (no local npm needed).
 # Put npm commands in ci-report/update-cmd to apply them before the checks.
+# Before merging: git rm -r ci-report and commit with "[skip ci]" so it is not regenerated.
 name: Maintenance Report
 
 on:
