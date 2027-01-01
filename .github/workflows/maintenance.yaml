@@ -1,5 +1,6 @@
 # Runs checks on chore/** branches and commits results to ci-report/ (no local npm needed).
 # Put npm commands in ci-report/update-cmd to apply them before the checks.
+# Put playwright args in ci-report/e2e-args to replace the default e2e selection.
 # Before merging: git rm -r ci-report and commit with "[skip ci]" so it is not regenerated.
 name: Maintenance Report
 
@@ -65,12 +66,15 @@ jobs:
           find dist -maxdepth 4 -type d | sort > $R/dist-tree.txt
           node scripts/fetch-courses.js > $R/e2e-setup.txt 2>&1
           npx playwright install --with-deps chromium >> $R/e2e-setup.txt 2>&1
-          check e2e npx playwright test --project=unauthenticated --grep-invert @flaky --reporter=list
+          E2E_ARGS="--grep-invert @flaky"
+          [ -s $R/e2e-args ] && E2E_ARGS=$(cat $R/e2e-args)
+          echo "e2e-args: $E2E_ARGS" >> $R/summary.txt
+          check e2e npx playwright test --project=unauthenticated --reporter=list $E2E_ARGS
           for f in .playwright/test-results/*/error-context.md; do
             [ -f "$f" ] && { echo "=== $f"; cat "$f"; } >> $R/e2e-failures.txt
           done
-          # Browser console + failed requests from first-retry traces
-          for z in .playwright/test-results/*retry1/trace.zip; do
+          # Browser console + failed requests from failure traces
+          for z in .playwright/test-results/*/trace.zip; do
             [ -f "$z" ] || continue
             echo "=== $z" >> $R/e2e-console.txt
             unzip -p "$z" '*.trace' '*.network' 2>/dev/null \

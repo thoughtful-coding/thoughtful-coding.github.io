@@ -132,7 +132,7 @@ export async function compareTurtleImages(
     height,
     {
       threshold: pixelThreshold,
-      includeAA: true, // Include anti-aliasing differences
+      includeAA: false, // AA varies by OS/GPU; ignore it
     }
   );
 

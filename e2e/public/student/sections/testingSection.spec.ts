@@ -249,7 +249,7 @@ test.describe("TestingSection for turtles", () => {
     await expectError(page, "SyntaxError");
   });
 
-  test("Test can click `Run Tests` button and get pass for turtles for __main__ procedures @flaky", async ({
+  test("Test can click `Run Tests` button and get pass for turtles for __main__ procedures", async ({
     page,
   }) => {
     await page.goto(
@@ -271,7 +271,7 @@ test.describe("TestingSection for turtles", () => {
 });
 
 test.describe("TestingSection for turtles non-`__main__`", () => {
-  test("Test can click `Run Tests` button and get fail for turtles for non-__main__ procedures @flaky", async ({
+  test("Test can click `Run Tests` button and get fail for turtles for non-__main__ procedures", async ({
     page,
   }) => {
     await page.goto(
@@ -288,7 +288,7 @@ test.describe("TestingSection for turtles non-`__main__`", () => {
     await expectTurtleTestFail(page, 2);
   });
 
-  test("Test can click `Run Tests` button and get pass for turtles for non-__main__ procedures @flaky", async ({
+  test("Test can click `Run Tests` button and get pass for turtles for non-__main__ procedures", async ({
     page,
   }) => {
     await page.goto(
