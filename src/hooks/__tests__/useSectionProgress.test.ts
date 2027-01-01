@@ -153,7 +153,7 @@ describe("useSectionProgress", () => {
       "user-456",
       "test_storage_key"
     );
-    expect(mockedLoadFromStorage).toHaveBeenCalledTimes(3);
+    expect(mockedLoadFromStorage).toHaveBeenCalledTimes(2);
     const [state] = result.current;
     expect(state.completed).toBe(true);
   });

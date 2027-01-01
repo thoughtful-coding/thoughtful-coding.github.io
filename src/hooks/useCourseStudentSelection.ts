@@ -3,7 +3,7 @@
  * Used by ReviewByStudentView for consistent filtering behavior.
  */
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { Course, CourseId } from "../types/data";
 import type { InstructorStudentInfo } from "../types/apiServiceTypes";
@@ -28,27 +28,33 @@ export function useCourseStudentSelection({
   void _courses; // Reserved for future course-based student filtering
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [selectedCourseId, setSelectedCourseId] = useState<CourseId | "">("");
-  const [selectedStudentId, setSelectedStudentId] = useState<string>("");
+  const courseFromUrl = (searchParams.get("course") as CourseId) || "";
+  const studentFromUrl = searchParams.get("student") || "";
+  const urlStudentIsPermitted =
+    !!studentFromUrl &&
+    permittedStudents.some((s) => s.studentId === studentFromUrl);
 
-  // Sync state from URL on mount and URL changes
-  useEffect(() => {
-    const courseFromUrl = searchParams.get("course") as CourseId;
-    const studentFromUrl = searchParams.get("student");
+  const [selectedCourseId, setSelectedCourseId] = useState<CourseId | "">(
+    courseFromUrl
+  );
+  const [selectedStudentId, setSelectedStudentId] = useState<string>(
+    urlStudentIsPermitted ? studentFromUrl : ""
+  );
 
-    if (courseFromUrl && courseFromUrl !== selectedCourseId) {
-      setSelectedCourseId(courseFromUrl);
-    }
-    if (studentFromUrl && studentFromUrl !== selectedStudentId) {
-      // Validate student exists
-      const studentExists = permittedStudents.some(
-        (s) => s.studentId === studentFromUrl
-      );
-      if (studentExists) {
-        setSelectedStudentId(studentFromUrl);
-      }
-    }
-  }, [searchParams, selectedCourseId, selectedStudentId, permittedStudents]);
+  // Adopt URL values (when present and valid) whenever the URL changes.
+  const search = searchParams.toString();
+  const [syncedFrom, setSyncedFrom] = useState({
+    search,
+    urlStudentIsPermitted,
+  });
+  if (
+    syncedFrom.search !== search ||
+    syncedFrom.urlStudentIsPermitted !== urlStudentIsPermitted
+  ) {
+    setSyncedFrom({ search, urlStudentIsPermitted });
+    if (courseFromUrl) setSelectedCourseId(courseFromUrl);
+    if (urlStudentIsPermitted) setSelectedStudentId(studentFromUrl);
+  }
 
   // Handler for course selection - preserves student in URL
   const handleCourseChange = useCallback(

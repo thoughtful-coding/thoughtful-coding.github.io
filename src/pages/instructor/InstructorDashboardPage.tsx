@@ -43,12 +43,8 @@ const InstructorDashboardPage: React.FC = () => {
 
   // Fetch data needed by multiple child pages
   useEffect(() => {
-    if (!isAuthenticated) {
-      setIsLoading(false);
-      return;
-    }
+    if (!isAuthenticated) return;
     const loadCommonData = async () => {
-      if (!isAuthenticated) return;
       setIsLoading(true);
       setError(null);
       try {

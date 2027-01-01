@@ -38,9 +38,6 @@ const ReviewStudentDetailView: React.FC<ReviewStudentDetailViewProps> = ({
 
   const [studentProfile, setStudentProfile] =
     useState<StudentDetailedProgressResponse | null>(null);
-  const [enrichedProfile, setEnrichedProfile] = useState<
-    UnitProgressProfile[] | null
-  >(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [viewingSubmission, setViewingSubmission] = useState<{
@@ -88,11 +85,8 @@ const ReviewStudentDetailView: React.FC<ReviewStudentDetailViewProps> = ({
   }, [studentId, isAuthenticated]);
 
   // Enrich the profile with actual titles from lesson data
-  useEffect(() => {
-    if (!studentProfile || lessonDataMap.size === 0) {
-      setEnrichedProfile(null);
-      return;
-    }
+  const enrichedProfile = useMemo((): UnitProgressProfile[] | null => {
+    if (!studentProfile || lessonDataMap.size === 0) return null;
 
     // Filter profile to only include units in the filtered list
     const filteredUnitIds = new Set(filteredUnits.map((u) => u.id));
@@ -113,7 +107,7 @@ const ReviewStudentDetailView: React.FC<ReviewStudentDetailViewProps> = ({
       filteredUnits
     );
 
-    setEnrichedProfile(sorted);
+    return sorted;
   }, [studentProfile, lessonDataMap, filteredUnits]);
 
   const handleBack = () => {

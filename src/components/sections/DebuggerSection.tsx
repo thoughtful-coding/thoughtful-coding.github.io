@@ -37,12 +37,20 @@ const DebuggerSection: React.FC<DebuggerSectionProps> = ({
 
   const simulationActive = trace !== null && trace.steps.length > 0;
 
-  useEffect(() => {
-    // Reset state when the section or its initial code changes
+  // Reset state when the section or its initial code changes
+  const [prevSource, setPrevSource] = useState({
+    id: section.id,
+    initialCode: section.example.initialCode,
+  });
+  if (
+    prevSource.id !== section.id ||
+    prevSource.initialCode !== section.example.initialCode
+  ) {
+    setPrevSource({ id: section.id, initialCode: section.example.initialCode });
     setUserCode(section.example.initialCode);
     setCurrentStepIndex(-1);
     setBreakpoints(new Set());
-  }, [section.id, section.example.initialCode]);
+  }
 
   const handleRunAndTrace = () => {
     runAndTrace(userCode, section.example.libraryCode).then((newTrace) => {

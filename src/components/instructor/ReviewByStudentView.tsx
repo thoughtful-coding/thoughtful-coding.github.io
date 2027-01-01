@@ -50,9 +50,6 @@ const ReviewByStudentView: React.FC<ReviewByStudentViewProps> = ({
   // Student detail state
   const [studentProfile, setStudentProfile] =
     useState<StudentDetailedProgressResponse | null>(null);
-  const [enrichedProfile, setEnrichedProfile] = useState<
-    UnitProgressProfile[] | null
-  >(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [viewingSubmission, setViewingSubmission] = useState<{
@@ -63,14 +60,20 @@ const ReviewByStudentView: React.FC<ReviewByStudentViewProps> = ({
 
   const { lessonDataMap } = useLessonDataMap(filteredUnits);
 
+  // Clear the profile when no student is selected.
+  const shouldFetch = !!selectedStudentId && isAuthenticated;
+  const [prevShouldFetch, setPrevShouldFetch] = useState(shouldFetch);
+  if (prevShouldFetch !== shouldFetch) {
+    setPrevShouldFetch(shouldFetch);
+    if (!shouldFetch) {
+      setStudentProfile(null);
+      setError(null);
+    }
+  }
+
   // Fetch student profile when student is selected
   useEffect(() => {
-    if (!selectedStudentId || !isAuthenticated) {
-      setStudentProfile(null);
-      setEnrichedProfile(null);
-      setError(null);
-      return;
-    }
+    if (!selectedStudentId || !isAuthenticated) return;
 
     const fetchProfile = async () => {
       setIsLoading(true);
@@ -94,11 +97,8 @@ const ReviewByStudentView: React.FC<ReviewByStudentViewProps> = ({
   }, [selectedStudentId, isAuthenticated]);
 
   // Enrich profile with titles
-  useEffect(() => {
-    if (!studentProfile || lessonDataMap.size === 0) {
-      setEnrichedProfile(null);
-      return;
-    }
+  const enrichedProfile = useMemo((): UnitProgressProfile[] | null => {
+    if (!studentProfile || lessonDataMap.size === 0) return null;
 
     // Filter profile to only include units in the filtered list
     const filteredUnitIds = new Set(filteredUnits.map((u) => u.id));
@@ -117,7 +117,7 @@ const ReviewByStudentView: React.FC<ReviewByStudentViewProps> = ({
       filteredUnits
     );
 
-    setEnrichedProfile(sorted);
+    return sorted;
   }, [studentProfile, lessonDataMap, filteredUnits]);
 
   const renderStatusBadge = (

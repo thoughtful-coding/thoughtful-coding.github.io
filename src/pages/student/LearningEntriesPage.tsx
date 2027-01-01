@@ -44,14 +44,19 @@ const LearningEntriesPage: React.FC = () => {
     checkPendingCustomDraft();
   }, [isAuthenticated, getCurrentCustomReflectionId]);
 
-  useEffect(() => {
-    // ... data fetching logic remains the same ...
+  // Show the logged-out state as soon as auth is lost (and on first render).
+  const [authSeen, setAuthSeen] = useState<boolean | null>(null);
+  if (authSeen !== isAuthenticated) {
+    setAuthSeen(isAuthenticated);
     if (!isAuthenticated) {
       setError("Please log in to view your learning entries.");
       setIsLoading(false);
       setFinalEntries([]);
-      return;
     }
+  }
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
 
     const fetchEntries = async () => {
       setIsLoading(true);

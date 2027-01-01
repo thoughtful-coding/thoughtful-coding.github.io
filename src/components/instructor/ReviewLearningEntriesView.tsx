@@ -46,8 +46,15 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
   const { isAuthenticated } = useAuthStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [selectedStudentId, setSelectedStudentId] = useState<UserId | "">("");
-  const [entryFilter, setEntryFilter] = useState<EntryFilter>("all");
+  const [selectedStudentId, setSelectedStudentId] = useState<UserId | "">(
+    () => (searchParams.get("student") as UserId | null) || ""
+  );
+  const [entryFilter, setEntryFilter] = useState<EntryFilter>(() => {
+    const filterFromUrl = searchParams.get("filter") as EntryFilter | null;
+    return filterFromUrl && ["all", "lesson", "custom"].includes(filterFromUrl)
+      ? filterFromUrl
+      : "all";
+  });
   const [finalLearningEntries, setFinalLearningEntries] = useState<
     ReflectionVersionItem[]
   >([]);
@@ -55,13 +62,12 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
   const [isLoadingData, setIsLoadingData] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [displayableFinalEntries, setDisplayableFinalEntries] = useState<
-    DisplayableFinalEntryItem[]
-  >([]);
   const [currentEntryIndex, setCurrentEntryIndex] = useState<number | null>(
     null
   );
-  const [pendingEntryId, setPendingEntryId] = useState<string | null>(null);
+  const [pendingEntryId, setPendingEntryId] = useState<string | null>(() =>
+    searchParams.get("entry")
+  );
 
   const { lessonTitlesMap } = useLessonTitleMap(units);
 
@@ -77,24 +83,16 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
     [setSearchParams]
   );
 
-  // Initialize from URL on mount
-  useEffect(() => {
-    const studentFromUrl = searchParams.get("student") as UserId | null;
-    const filterFromUrl = searchParams.get("filter") as EntryFilter | null;
-    const entryFromUrl = searchParams.get("entry");
-
-    if (studentFromUrl && studentFromUrl !== selectedStudentId) {
-      setSelectedStudentId(studentFromUrl);
+  // Clear entries when no student is selected.
+  const shouldFetch = !!selectedStudentId && isAuthenticated;
+  const [prevShouldFetch, setPrevShouldFetch] = useState(shouldFetch);
+  if (prevShouldFetch !== shouldFetch) {
+    setPrevShouldFetch(shouldFetch);
+    if (!shouldFetch) {
+      setFinalLearningEntries([]);
+      setCurrentEntryIndex(null);
     }
-    if (filterFromUrl && ["all", "lesson", "custom"].includes(filterFromUrl)) {
-      setEntryFilter(filterFromUrl);
-    }
-    if (entryFromUrl) {
-      setPendingEntryId(entryFromUrl);
-    }
-    // Only run on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }
 
   useEffect(() => {
     if (selectedStudentId && isAuthenticated) {
@@ -102,7 +100,6 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
         setIsLoadingData(true);
         setError(null);
         setFinalLearningEntries([]);
-        setDisplayableFinalEntries([]);
         setCurrentEntryIndex(null);
 
         try {
@@ -127,15 +124,11 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
         }
       };
       fetchStudentFinalEntries();
-    } else {
-      setFinalLearningEntries([]);
-      setDisplayableFinalEntries([]);
-      setCurrentEntryIndex(null);
     }
   }, [selectedStudentId, isAuthenticated]);
 
   // Process fetched final entries into a displayable list
-  useEffect(() => {
+  const displayableFinalEntries = useMemo(() => {
     const workItems: DisplayableFinalEntryItem[] = finalLearningEntries.map(
       (entry) => ({
         key: `final-reflection-${entry.versionId}`,
@@ -152,24 +145,29 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
     );
 
     workItems.sort((a, b) => b.sortDate.getTime() - a.sortDate.getTime()); // Newest first
-    setDisplayableFinalEntries(workItems);
+    return workItems;
+  }, [finalLearningEntries, lessonTitlesMap]);
 
-    // Handle pending entry from URL or default to first
-    if (workItems.length > 0) {
+  // When the list changes, select the URL's pending entry or default to first.
+  const [selectionSource, setSelectionSource] = useState(
+    displayableFinalEntries
+  );
+  if (selectionSource !== displayableFinalEntries) {
+    setSelectionSource(displayableFinalEntries);
+    if (displayableFinalEntries.length > 0) {
       if (pendingEntryId) {
-        const idx = workItems.findIndex(
+        const idx = displayableFinalEntries.findIndex(
           (item) => item.data.versionId === pendingEntryId
         );
         setCurrentEntryIndex(idx >= 0 ? idx : 0);
         setPendingEntryId(null);
-      } else {
-        // Use functional update to avoid stale closure
-        setCurrentEntryIndex((prev) => (prev === null ? 0 : prev));
+      } else if (currentEntryIndex === null) {
+        setCurrentEntryIndex(0);
       }
     } else {
       setCurrentEntryIndex(null);
     }
-  }, [finalLearningEntries, lessonTitlesMap, pendingEntryId]);
+  }
 
   // Filter entries based on selected filter
   const filteredDisplayableEntries = useMemo(() => {
@@ -222,7 +220,7 @@ const ReviewLearningEntriesView: React.FC<ReviewLearningEntriesViewProps> = ({
   const handleStudentChange = (newStudentId: UserId | "") => {
     setSelectedStudentId(newStudentId);
     setCurrentEntryIndex(null);
-    setDisplayableFinalEntries([]);
+    setFinalLearningEntries([]);
     updateUrlParams(newStudentId, entryFilter, null);
   };
 

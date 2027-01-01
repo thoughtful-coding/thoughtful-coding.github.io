@@ -82,13 +82,20 @@ const ReviewClassProgressView: React.FC<ReviewClassProgressViewProps> = ({
     string | null
   >(null);
 
-  useEffect(() => {
-    if (!selectedUnitId || !isAuthenticated) {
+  // Clear progress data when no unit is selected.
+  const shouldFetch = !!selectedUnitId && isAuthenticated;
+  const [prevShouldFetch, setPrevShouldFetch] = useState(shouldFetch);
+  if (prevShouldFetch !== shouldFetch) {
+    setPrevShouldFetch(shouldFetch);
+    if (!shouldFetch) {
       setDisplayableClassProgress([]);
       setRawStudentData([]);
       setSelectedUnitLessons([]);
-      return;
     }
+  }
+
+  useEffect(() => {
+    if (!selectedUnitId || !isAuthenticated) return;
 
     const fetchUnitAndProgressDetails = async () => {
       // ... (This entire data fetching logic remains the same as the previous step)

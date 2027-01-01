@@ -24,16 +24,22 @@ const CodeEditorPage: React.FC = () => {
       : ANONYMOUS_USER_ID_PLACEHOLDER;
   }, [isAuthenticated, authUser]);
 
-  const [mainCode, setMainCode] = useState<string>(
-    () =>
-      loadProgress<string>(currentStorageUserId, MAIN_CODE_STORAGE_KEY) ||
-      '# Write your main Python code here\n\ndef greet(name):\n  return f"Hello, {name}!"\n'
-  );
-  const [testDraftCode, setTestDraftCode] = useState<string>(
-    () =>
-      loadProgress<string>(currentStorageUserId, TEST_DRAFT_STORAGE_KEY) ||
-      '# Write a test function (e.g., test_my_feature)\n\ndef test_greet_default():\n  assert greet("World") == "Hello, World!"\n'
-  );
+  const loadMainCode = () =>
+    loadProgress<string>(currentStorageUserId, MAIN_CODE_STORAGE_KEY) ||
+    '# Write your main Python code here\n\ndef greet(name):\n  return f"Hello, {name}!"\n';
+  const loadTestDraftCode = () =>
+    loadProgress<string>(currentStorageUserId, TEST_DRAFT_STORAGE_KEY) ||
+    '# Write a test function (e.g., test_my_feature)\n\ndef test_greet_default():\n  assert greet("World") == "Hello, World!"\n';
+  const [mainCode, setMainCode] = useState<string>(loadMainCode);
+  const [testDraftCode, setTestDraftCode] = useState<string>(loadTestDraftCode);
+
+  // Reload code when the user changes, before the save effects see the new user.
+  const [loadedForUserId, setLoadedForUserId] = useState(currentStorageUserId);
+  if (loadedForUserId !== currentStorageUserId) {
+    setLoadedForUserId(currentStorageUserId);
+    setMainCode(loadMainCode());
+    setTestDraftCode(loadTestDraftCode());
+  }
 
   // Pass currentStorageUserId to useActiveTestSuite
   const {
@@ -55,18 +61,6 @@ const CodeEditorPage: React.FC = () => {
   useEffect(() => {
     saveProgress(currentStorageUserId, TEST_DRAFT_STORAGE_KEY, testDraftCode);
   }, [testDraftCode, currentStorageUserId]);
-
-  // Reload local code states if user changes
-  useEffect(() => {
-    setMainCode(
-      loadProgress<string>(currentStorageUserId, MAIN_CODE_STORAGE_KEY) ||
-        '# Write your main Python code here\n\ndef greet(name):\n  return f"Hello, {name}!"\n'
-    );
-    setTestDraftCode(
-      loadProgress<string>(currentStorageUserId, TEST_DRAFT_STORAGE_KEY) ||
-        '# Write a test function (e.g., test_my_feature)\n\ndef test_greet_default():\n  assert greet("World") == "Hello, World!"\n'
-    );
-  }, [currentStorageUserId]);
 
   const handleAddDraftToSuite = () => {
     addTestToSuite(testDraftCode);

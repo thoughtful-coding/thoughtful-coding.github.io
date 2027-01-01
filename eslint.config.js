@@ -34,12 +34,6 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'warn',
       // React best practices
       'react-hooks/exhaustive-deps': 'warn',
-      // React Compiler rules: warn until existing violations are fixed
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/purity': 'warn',
-      'react-hooks/refs': 'warn',
-      'react-hooks/immutability': 'warn',
-      'react-hooks/preserve-manual-memoization': 'warn',
     },
   },
   prettierConfig, // Must be last to override formatting rules

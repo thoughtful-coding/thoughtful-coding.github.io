@@ -98,9 +98,10 @@ const RefactorSection: React.FC<RefactorSectionProps> = ({
     Partial<Record<RefactorStyle, TabResult>>
   >({});
   const [isRunning, setIsRunning] = useState(false);
-  const [isPylintLoading, setIsPylintLoading] = useState(false);
+  const [isPylintSettled, setIsPylintSettled] = useState(false);
 
   const needsPylint = section.tabs.some((t) => PYLINT_STYLES.has(t.style));
+  const isPylintLoading = needsPylint && !isPyodideLoading && !isPylintSettled;
   const allTabsPassed = section.tabs.every(
     (t) => tabResults[t.style]?.testsPassed && tabResults[t.style]?.stylePassed
   );
@@ -111,10 +112,9 @@ const RefactorSection: React.FC<RefactorSectionProps> = ({
 
   useEffect(() => {
     if (!needsPylint || isPyodideLoading) return;
-    setIsPylintLoading(true);
     loadPylint()
       .catch(console.error)
-      .finally(() => setIsPylintLoading(false));
+      .finally(() => setIsPylintSettled(true));
   }, [needsPylint, isPyodideLoading, loadPylint]);
 
   useEffect(() => {

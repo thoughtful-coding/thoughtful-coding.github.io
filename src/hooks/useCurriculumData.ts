@@ -70,13 +70,19 @@ export function useUnitLessons(units: Unit[], unitId: UnitId | "") {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  // Clear results when the unit is deselected.
+  const [prevUnitId, setPrevUnitId] = useState(unitId);
+  if (prevUnitId !== unitId) {
+    setPrevUnitId(unitId);
     if (!unitId) {
       setLessons([]);
       setIsLoading(false);
       setError(null);
-      return;
     }
+  }
+
+  useEffect(() => {
+    if (!unitId) return;
 
     const fetchLessons = async () => {
       setIsLoading(true);

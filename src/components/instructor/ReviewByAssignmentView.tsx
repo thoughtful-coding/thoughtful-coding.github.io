@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import type {
   Course,
@@ -69,11 +69,13 @@ const ReviewByAssignmentView: React.FC<ReviewByAssignmentViewProps> = ({
   } = useUnitLessons(units, selectedUnitId);
 
   // Reset selections when unit changes
-  useEffect(() => {
+  const [prevUnitId, setPrevUnitId] = useState(selectedUnitId);
+  if (prevUnitId !== selectedUnitId) {
+    setPrevUnitId(selectedUnitId);
     setSelectedAssignmentKey(null);
     setSubmissions([]);
     setSubmissionsError(null);
-  }, [selectedUnitId]);
+  }
 
   const assignmentsInUnit: DisplayableAssignment[] = useMemo(() => {
     if (!selectedUnitId || !lessonsInSelectedUnit.length) return [];
@@ -123,31 +125,52 @@ const ReviewByAssignmentView: React.FC<ReviewByAssignmentViewProps> = ({
   }, [selectedUnitId, lessonsInSelectedUnit, units]);
 
   // Sync assignment selection from URL (course/unit handled by hook)
-  useEffect(() => {
-    const lessonIdFromUrl = searchParams.get("lesson");
-    const sectionIdFromUrl = searchParams.get("section");
-
-    if (lessonIdFromUrl && assignmentsInUnit.length > 0) {
-      const targetAssignment = assignmentsInUnit.find(
-        (a) =>
-          a.lessonId === lessonIdFromUrl &&
-          (!sectionIdFromUrl || a.sectionId === sectionIdFromUrl)
-      );
-      if (targetAssignment && targetAssignment.key !== selectedAssignmentKey) {
-        setSelectedAssignmentKey(targetAssignment.key);
-      }
-    } else if (!lessonIdFromUrl) {
-      setSelectedAssignmentKey(null);
+  const lessonIdFromUrl = searchParams.get("lesson");
+  const sectionIdFromUrl = searchParams.get("section");
+  if (lessonIdFromUrl && assignmentsInUnit.length > 0) {
+    const targetAssignment = assignmentsInUnit.find(
+      (a) =>
+        a.lessonId === lessonIdFromUrl &&
+        (!sectionIdFromUrl || a.sectionId === sectionIdFromUrl)
+    );
+    if (targetAssignment && targetAssignment.key !== selectedAssignmentKey) {
+      setSelectedAssignmentKey(targetAssignment.key);
     }
-  }, [searchParams, assignmentsInUnit, selectedAssignmentKey]);
+  } else if (!lessonIdFromUrl && selectedAssignmentKey !== null) {
+    setSelectedAssignmentKey(null);
+  }
 
-  const fetchSubmissionsForSelectedAssignment = useCallback(
-    async (assignment: DisplayableAssignment) => {
-      if (!isAuthenticated || !assignment) return;
+  const selectedAssignmentDetails = assignmentsInUnit.find(
+    (a) => a.key === selectedAssignmentKey
+  );
+  const shouldFetchSubmissions = !!selectedAssignmentDetails && isAuthenticated;
+
+  // Reset submission state whenever the selected assignment changes.
+  const [submissionsFor, setSubmissionsFor] = useState<{
+    assignment: DisplayableAssignment | undefined;
+    isAuthenticated: boolean;
+  } | null>(null);
+  if (
+    !submissionsFor ||
+    submissionsFor.assignment !== selectedAssignmentDetails ||
+    submissionsFor.isAuthenticated !== isAuthenticated
+  ) {
+    setSubmissionsFor({
+      assignment: selectedAssignmentDetails,
+      isAuthenticated,
+    });
+    setSubmissions([]);
+    if (shouldFetchSubmissions) {
       setIsLoadingState((prev) => ({ ...prev, submissions: true }));
       setSubmissionsError(null);
-      setSubmissions([]);
       setCurrentSubmissionIndex(0);
+    }
+  }
+
+  useEffect(() => {
+    if (!selectedAssignmentDetails || !isAuthenticated) return;
+    const assignment = selectedAssignmentDetails;
+    const fetchSubmissions = async () => {
       try {
         const response = await apiService.getSubmissionsForAssignment(
           assignment.unitId,
@@ -169,24 +192,9 @@ const ReviewByAssignmentView: React.FC<ReviewByAssignmentViewProps> = ({
       } finally {
         setIsLoadingState((prev) => ({ ...prev, submissions: false }));
       }
-    },
-    [isAuthenticated]
-  );
-
-  useEffect(() => {
-    const assignment = assignmentsInUnit.find(
-      (a) => a.key === selectedAssignmentKey
-    );
-    if (assignment) {
-      fetchSubmissionsForSelectedAssignment(assignment);
-    } else {
-      setSubmissions([]);
-    }
-  }, [
-    selectedAssignmentKey,
-    assignmentsInUnit,
-    fetchSubmissionsForSelectedAssignment,
-  ]);
+    };
+    fetchSubmissions();
+  }, [selectedAssignmentDetails, isAuthenticated]);
 
   const handleAssignmentSelection = (assignmentKey: string) => {
     const assignment = assignmentsInUnit.find((a) => a.key === assignmentKey);
@@ -204,10 +212,6 @@ const ReviewByAssignmentView: React.FC<ReviewByAssignmentViewProps> = ({
   const currentStudentInfo = permittedStudents.find(
     (s) => s.studentId === currentSubmissionData?.studentId
   );
-  const selectedAssignmentDetails = assignmentsInUnit.find(
-    (a) => a.key === selectedAssignmentKey
-  );
-
   // This helper function now correctly decides what to render based on the current state.
   const renderContent = () => {
     if (!selectedUnitId) {

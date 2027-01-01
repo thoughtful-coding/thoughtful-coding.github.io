@@ -1,5 +1,5 @@
 // src/hooks/useQuizLogic.ts
-import { useState, useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useSectionProgress } from "./useSectionProgress";
 import {
   useProgressActions,
@@ -44,12 +44,7 @@ export const useQuizLogic = ({
   const isPenaltyActiveGlobally = useIsPenaltyActive();
   const remainingPenaltyTimeGlobal = useRemainingPenaltyTime();
 
-  const [isLocallyDisabled, setIsLocallyDisabled] = useState(false);
-
-  // Effect to synchronize local disabled state with global penalty
-  useEffect(() => {
-    setIsLocallyDisabled(isPenaltyActiveGlobally);
-  }, [isPenaltyActiveGlobally]);
+  const isLocallyDisabled = isPenaltyActiveGlobally;
 
   const checkQuizCompletion = useCallback(
     (state: QuizLogicPersistedState): boolean => {
@@ -155,7 +150,6 @@ export const useQuizLogic = ({
       submitted: false,
       isCorrect: null,
     });
-    // Local disabled state will be reset by the useEffect listening to global penalty
   }, [setPersistedQuizState]);
 
   const canTryAgain = isSubmitted && !isCorrect && !isLocallyDisabled;

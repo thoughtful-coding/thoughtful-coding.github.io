@@ -274,6 +274,5 @@ json.dumps(_js_turtle_commands_)
     stopExecution,
     isLoading: isRunning || isPyodideLoading,
     error: error || pyodideError,
-    turtleInstance: jsTurtleRef.current,
   };
 };

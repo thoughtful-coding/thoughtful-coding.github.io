@@ -1,5 +1,5 @@
 // src/components/sections/MultipleSelectionSection.tsx
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type {
@@ -47,17 +47,6 @@ const MultipleSelectionSection: React.FC<MultipleSelectionSectionProps> = ({
     section,
     isMultiSelect: true, // Explicitly true for multiple selection
   });
-
-  // Force re-render every second while penalty is active to show countdown
-  const [, setTick] = useState(0);
-  useEffect(() => {
-    if (isLocallyDisabled && remainingPenaltyTime > 0) {
-      const interval = setInterval(() => {
-        setTick((prev) => prev + 1);
-      }, 1000);
-      return () => clearInterval(interval);
-    }
-  }, [isLocallyDisabled, remainingPenaltyTime]);
 
   // Both directions count here: picking a wrong option and leaving a right one
   // unpicked are each a mistake the learner can learn from.

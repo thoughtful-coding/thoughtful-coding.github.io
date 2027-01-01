@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import type {
   BlankConfig,
   FillInSectionData,
@@ -229,6 +229,15 @@ const FillInSection: React.FC<FillInSectionProps> = ({
   const remainingPenaltyTime = useRemainingPenaltyTime();
 
   const segments = useMemo(() => parseBody(section.body), [section.body]);
+  // Segment index -> ordinal among blank segments.
+  const blankPositions = useMemo(() => {
+    const positions: Record<number, number> = {};
+    let next = 0;
+    segments.forEach((seg, i) => {
+      if (seg.kind === "blank") positions[i] = next++;
+    });
+    return positions;
+  }, [segments]);
   const errors = useMemo(
     () => validateFillIn(section.body, section.blanks),
     [section.body, section.blanks]
@@ -275,16 +284,6 @@ const FillInSection: React.FC<FillInSectionProps> = ({
   const [showFeedback, setShowFeedback] = useState(
     Object.keys(state.checkedAnswers).length > 0 || isComplete
   );
-
-  // Re-render each second so the lock-out countdown ticks down (and clears
-  // itself the moment the penalty expires). Mirrors the quiz sections.
-  const [, setTick] = useState(0);
-  useEffect(() => {
-    if (isLockedOut && remainingPenaltyTime > 0) {
-      const interval = setInterval(() => setTick((t) => t + 1), 1000);
-      return () => clearInterval(interval);
-    }
-  }, [isLockedOut, remainingPenaltyTime]);
 
   const handleChange = (name: string, value: string) => {
     setState((prev) => ({
@@ -359,8 +358,6 @@ const FillInSection: React.FC<FillInSectionProps> = ({
     );
   }
 
-  let position = -1;
-
   return (
     <section id={section.id} className={styles.section}>
       <h2 className={styles.title}>{section.title}</h2>
@@ -375,7 +372,7 @@ const FillInSection: React.FC<FillInSectionProps> = ({
       <p style={{ lineHeight: 2.6 }}>
         {segments.map((seg: FillInSegment, i) => {
           if (seg.kind === "text") return <span key={i}>{seg.value}</span>;
-          position += 1;
+          const position = blankPositions[i];
           const name = seg.name;
           return (
             <FillInBlank

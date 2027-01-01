@@ -32,13 +32,19 @@ const extractTestFunctionName = (code: string): string | null => {
 export const useActiveTestSuite = (
   currentStorageUserId: UserId | null | undefined
 ) => {
-  const [activeTests, setActiveTests] = useState<ActiveTest[]>(
-    () =>
-      loadProgress<ActiveTest[]>(
-        currentStorageUserId,
-        ACTIVE_TESTS_STORAGE_KEY
-      ) || []
-  );
+  const loadTests = () =>
+    loadProgress<ActiveTest[]>(
+      currentStorageUserId,
+      ACTIVE_TESTS_STORAGE_KEY
+    ) || [];
+  const [activeTests, setActiveTests] = useState<ActiveTest[]>(loadTests);
+
+  // Reload tests when the user changes, before the save effect sees the new user.
+  const [loadedForUserId, setLoadedForUserId] = useState(currentStorageUserId);
+  if (loadedForUserId !== currentStorageUserId) {
+    setLoadedForUserId(currentStorageUserId);
+    setActiveTests(loadTests());
+  }
   const [isRunningTests, setIsRunningTests] = useState<boolean>(false);
   const {
     runPythonCode,
@@ -50,16 +56,6 @@ export const useActiveTestSuite = (
   useEffect(() => {
     saveProgress(currentStorageUserId, ACTIVE_TESTS_STORAGE_KEY, activeTests);
   }, [activeTests, currentStorageUserId]);
-
-  // Reload tests if the user/storage key changes
-  useEffect(() => {
-    setActiveTests(
-      loadProgress<ActiveTest[]>(
-        currentStorageUserId,
-        ACTIVE_TESTS_STORAGE_KEY
-      ) || []
-    );
-  }, [currentStorageUserId]);
 
   const addTestToSuite = useCallback(
     (testCode: string, userGivenName?: string) => {

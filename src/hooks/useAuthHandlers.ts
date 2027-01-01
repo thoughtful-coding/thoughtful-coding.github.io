@@ -10,6 +10,7 @@ import { useAuthActions } from "../stores/authStore";
 export const useAuthHandlers = (options?: { redirectOnLogout?: string }) => {
   const { login, logout } = useAuthActions();
   const navigate = useNavigate();
+  const redirectOnLogout = options?.redirectOnLogout;
 
   const handleLoginSuccess = useCallback(
     async (credentialResponse: CredentialResponse) => {
@@ -33,10 +34,10 @@ export const useAuthHandlers = (options?: { redirectOnLogout?: string }) => {
   const handleLogout = useCallback(() => {
     googleLogout();
     logout();
-    if (options?.redirectOnLogout) {
-      navigate(options.redirectOnLogout);
+    if (redirectOnLogout) {
+      navigate(redirectOnLogout);
     }
-  }, [logout, navigate, options?.redirectOnLogout]);
+  }, [logout, navigate, redirectOnLogout]);
 
   return {
     handleLoginSuccess,

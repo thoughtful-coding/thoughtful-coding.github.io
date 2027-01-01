@@ -30,34 +30,39 @@ export function useSectionProgress<TState extends object>(
       : ANONYMOUS_USER_ID_PLACEHOLDER;
   }, [isAuthenticated, authUser]);
 
-  const [state, setStateInternal] = useState<TState>(() => {
-    // Pass currentStorageUserId at initialization time
-    const savedFromStorage = loadFromStorage<Partial<TState>>(
+  const loadState = (): TState => {
+    const saved = loadFromStorage<Partial<TState>>(
       currentStorageUserId,
       storageSubKey
     );
-    if (savedFromStorage !== null && typeof savedFromStorage === "object") {
-      return { ...initialState, ...savedFromStorage } as TState;
-    }
-    return initialState;
+    return saved !== null && typeof saved === "object"
+      ? ({ ...initialState, ...saved } as TState)
+      : initialState;
+  };
+
+  const [state, setStateInternal] = useState<TState>(loadState);
+
+  // Reload from storage when the user or storage key changes.
+  const [loadedFrom, setLoadedFrom] = useState({
+    userId: currentStorageUserId,
+    key: storageSubKey,
   });
+  if (
+    loadedFrom.userId !== currentStorageUserId ||
+    loadedFrom.key !== storageSubKey
+  ) {
+    setLoadedFrom({ userId: currentStorageUserId, key: storageSubKey });
+    setStateInternal(loadState());
+  }
 
   const { completeSection } = useProgressActions();
-  const [isLocallyComplete, setIsLocallyComplete] = useState<boolean>(() =>
-    checkCompletion(state)
+  const isLocallyComplete = useMemo(
+    () => checkCompletion(state),
+    [state, checkCompletion]
   );
 
   const setPersistedState = useCallback(
     (valueOrFn: HookSetStateAction<TState>) => {
-      // currentStorageUserId from the hook's scope will be up-to-date here
-      // due to the nature of useCallback dependencies (though not explicitly needed for currentStorageUserId here
-      // as it's derived from store values that would trigger re-render of consumer, re-creating this callback if needed)
-      // However, to be absolutely sure it uses the latest, it could be a dependency, or obtained fresh if worried.
-      // For simplicity, assuming the component re-renders if currentStorageUserId changes, making this callback fresh.
-      // A safer approach is to pass currentStorageUserId to saveToStorage if it could change between renders
-      // without this callback being recreated.
-      // Let's ensure it uses the up-to-date ID by including currentStorageUserId in dependencies.
-
       setStateInternal((prevState) => {
         const newState =
           typeof valueOrFn === "function"
@@ -67,56 +72,14 @@ export function useSectionProgress<TState extends object>(
         return newState;
       });
     },
-    [storageSubKey, currentStorageUserId] // Added currentStorageUserId as a dependency
+    [storageSubKey, currentStorageUserId]
   );
 
   useEffect(() => {
-    const isNowComplete = checkCompletion(state);
-    setIsLocallyComplete(isNowComplete);
-    if (isNowComplete) {
+    if (isLocallyComplete) {
       completeSection(unitId, lessonId, sectionId);
     }
-  }, [state, unitId, lessonId, sectionId, checkCompletion, completeSection]);
-
-  // Effect to re-load state when authentication status or relevant storage key parts change
-  useEffect(() => {
-    // currentStorageUserId will be up-to-date here due to being derived from store values
-    const reloadedStateFromStorage = loadFromStorage<Partial<TState>>(
-      currentStorageUserId,
-      storageSubKey
-    );
-    let newEffectiveState: TState;
-
-    if (
-      reloadedStateFromStorage !== null &&
-      typeof reloadedStateFromStorage === "object"
-    ) {
-      newEffectiveState = {
-        ...initialState,
-        ...reloadedStateFromStorage,
-      } as TState;
-    } else {
-      newEffectiveState = initialState;
-    }
-
-    setStateInternal((currentState) => {
-      if (
-        typeof newEffectiveState === "object" &&
-        newEffectiveState !== null &&
-        typeof currentState === "object" &&
-        currentState !== null
-      ) {
-        if (
-          JSON.stringify(newEffectiveState) === JSON.stringify(currentState)
-        ) {
-          return currentState;
-        }
-      } else if (newEffectiveState === currentState) {
-        return currentState;
-      }
-      return newEffectiveState;
-    });
-  }, [currentStorageUserId, storageSubKey, initialState]); // Use currentStorageUserId instead of isAuthenticated/userIdForEffect
+  }, [isLocallyComplete, state, unitId, lessonId, sectionId, completeSection]);
 
   return [state, setPersistedState, isLocallyComplete];
 }

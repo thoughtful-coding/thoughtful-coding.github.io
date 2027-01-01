@@ -62,6 +62,33 @@ export interface UseReflectionWorkflowReturn {
   latestAssessment: AssessmentLevel | null;
 }
 
+// Newest-first draft history, or a display-ready error message.
+const fetchSortedHistory = async (
+  lessonId: LessonId,
+  sectionId: SectionId
+): Promise<{ versions: ReflectionVersionItem[] } | { error: string }> => {
+  try {
+    const response = await apiService.getReflectionDraftVersions(
+      lessonId,
+      sectionId
+    );
+    return {
+      versions: response.versions.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      ),
+    };
+  } catch (err) {
+    console.error("Failed to fetch reflection draft history:", err);
+    if (err instanceof ApiError) {
+      return { error: `Error loading history: ${err.data.message}` };
+    } else if (err instanceof Error) {
+      return { error: `Error loading history: ${err.message}` };
+    }
+    return { error: "An unknown error occurred while loading history." };
+  }
+};
+
 export function useReflectionWorkflow({
   lessonId,
   sectionId,
@@ -94,43 +121,63 @@ export function useReflectionWorkflow({
   const [fetchError, setFetchError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
+  const canFetchHistory = isAuthenticated && !!lessonId && !!sectionId;
+
   const fetchAndUpdateHistory = useCallback(async () => {
-    if (!isAuthenticated || !lessonId || !sectionId) {
+    if (!canFetchHistory) {
       setDraftHistory([]);
       return;
     }
     setIsLoadingHistory(true);
     setFetchError(null);
-    try {
-      const response = await apiService.getReflectionDraftVersions(
-        lessonId,
-        sectionId
-      );
-      const sortedVersions = response.versions.sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      );
-      setDraftHistory(sortedVersions);
-    } catch (err) {
-      console.error("Failed to fetch reflection draft history:", err);
-      if (err instanceof ApiError) {
-        setFetchError(`Error loading history: ${err.data.message}`);
-      } else if (err instanceof Error) {
-        setFetchError(`Error loading history: ${err.message}`);
-      } else {
-        setFetchError("An unknown error occurred while loading history.");
-      }
-    } finally {
-      setIsLoadingHistory(false);
+    const result = await fetchSortedHistory(lessonId, sectionId);
+    if ("versions" in result) setDraftHistory(result.versions);
+    else setFetchError(result.error);
+    setIsLoadingHistory(false);
+  }, [canFetchHistory, lessonId, sectionId]);
+
+  // Start loading (or clear) history whenever the fetch target changes.
+  const [historyTarget, setHistoryTarget] = useState<{
+    lessonId: LessonId;
+    sectionId: SectionId;
+    canFetchHistory: boolean;
+  } | null>(null);
+  if (
+    !historyTarget ||
+    historyTarget.lessonId !== lessonId ||
+    historyTarget.sectionId !== sectionId ||
+    historyTarget.canFetchHistory !== canFetchHistory
+  ) {
+    setHistoryTarget({ lessonId, sectionId, canFetchHistory });
+    if (canFetchHistory) {
+      setIsLoadingHistory(true);
+      setFetchError(null);
+    } else {
+      setDraftHistory([]);
     }
-  }, [lessonId, sectionId, isAuthenticated]);
+  }
 
   useEffect(() => {
-    fetchAndUpdateHistory();
-  }, [fetchAndUpdateHistory]);
+    if (!canFetchHistory) return;
+    const load = async () => {
+      const result = await fetchSortedHistory(lessonId, sectionId);
+      if ("versions" in result) setDraftHistory(result.versions);
+      else setFetchError(result.error);
+      setIsLoadingHistory(false);
+    };
+    load();
+  }, [canFetchHistory, lessonId, sectionId]);
 
-  // Populate fields from latest server draft on mount (for recovery after refresh)
-  useEffect(() => {
+  // Populate fields from latest server draft once history loads (recovery after refresh)
+  const [populatedFrom, setPopulatedFrom] = useState({
+    isLoadingHistory,
+    historyLength: draftHistory.length,
+  });
+  if (
+    populatedFrom.isLoadingHistory !== isLoadingHistory ||
+    populatedFrom.historyLength !== draftHistory.length
+  ) {
+    setPopulatedFrom({ isLoadingHistory, historyLength: draftHistory.length });
     if (draftHistory.length > 0 && !isLoadingHistory) {
       const latestDraft = draftHistory[0];
 
@@ -153,26 +200,24 @@ export function useReflectionWorkflow({
         setCurrentExplanation(latestDraft.userExplanation);
       }
     }
-    // Run when draft history loads or when it changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoadingHistory, draftHistory.length]);
+  }
 
   // Reset fields when defaults change
-  useEffect(() => {
-    setCurrentTopic(isTopicPredefined ? defaultTopic : currentTopic);
-    setCurrentCode(isCodePredefined ? defaultCode : defaultCode || "");
-    setCurrentExplanation(
-      isExplanationPredefined ? defaultExplanation : currentExplanation
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
+  const defaults = [
     defaultTopic,
     defaultCode,
     defaultExplanation,
     isTopicPredefined,
     isCodePredefined,
     isExplanationPredefined,
-  ]);
+  ];
+  const [appliedDefaults, setAppliedDefaults] = useState(defaults);
+  if (defaults.some((value, i) => value !== appliedDefaults[i])) {
+    setAppliedDefaults(defaults);
+    if (isTopicPredefined) setCurrentTopic(defaultTopic);
+    setCurrentCode(isCodePredefined ? defaultCode : defaultCode || "");
+    if (isExplanationPredefined) setCurrentExplanation(defaultExplanation);
+  }
 
   const handleApiError = useCallback((err: unknown, defaultMessage: string) => {
     if (err instanceof ApiError) {

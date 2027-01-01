@@ -1,5 +1,5 @@
 // src/pages/ConfigurationPage.tsx
-import React, { useState, useEffect, FormEvent } from "react";
+import React, { useState, FormEvent } from "react";
 import styles from "./ConfigurationPage.module.css";
 import { useAuthStore } from "../../stores/authStore";
 import { useThemeStore, Theme } from "../../stores/themeStore";
@@ -17,7 +17,6 @@ interface UserProfileSettings {
 }
 
 const ConfigurationPage: React.FC = () => {
-  const [displayName, setDisplayName] = useState<string>("");
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string>("");
 
@@ -31,21 +30,28 @@ const ConfigurationPage: React.FC = () => {
       ? authUser.userId
       : ANONYMOUS_USER_ID_PLACEHOLDER;
 
-  // Load saved display name on component mount or when user changes
-  useEffect(() => {
+  // Saved display name, falling back to the Google name, else empty.
+  const loadDisplayName = (): string => {
     const savedProfile = loadFromLocalStorage<UserProfileSettings>(
       currentStorageUserId,
       USER_PROFILE_STORAGE_KEY
     );
-    if (savedProfile && savedProfile.displayName) {
-      setDisplayName(savedProfile.displayName);
-    } else if (authUser?.name) {
-      // Fallback to Google name if no display name set
-      setDisplayName(authUser.name);
-    } else {
-      setDisplayName(""); // Clear if no saved or default name
-    }
-  }, [currentStorageUserId, authUser]);
+    return savedProfile?.displayName || authUser?.name || "";
+  };
+  const [displayName, setDisplayName] = useState<string>(loadDisplayName);
+
+  // Reload when the user changes
+  const [loadedFor, setLoadedFor] = useState({
+    currentStorageUserId,
+    authUser,
+  });
+  if (
+    loadedFor.currentStorageUserId !== currentStorageUserId ||
+    loadedFor.authUser !== authUser
+  ) {
+    setLoadedFor({ currentStorageUserId, authUser });
+    setDisplayName(loadDisplayName());
+  }
 
   const handleSave = (e: FormEvent) => {
     e.preventDefault();

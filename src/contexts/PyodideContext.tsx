@@ -119,11 +119,7 @@ export const PyodideProvider: React.FC<PyodideProviderProps> = ({
   // useEffect hook to perform the initialization once on component mount
   useEffect(() => {
     // Prevent initialization if already loaded, already initializing, or promise ref exists
-    if (pyodide || isInitializing || initPromise.current) {
-      if (pyodide && isLoading) setIsLoading(false); // Ensure loading is false if already loaded
-      // console.log("Skipping initialization:", { hasPyodide: !!pyodide, isInitializing, hasPromise: !!initPromise.current });
-      return;
-    }
+    if (pyodide || isInitializing || initPromise.current) return;
 
     const initialize = async () => {
       setIsLoading(true); // Set overall loading true

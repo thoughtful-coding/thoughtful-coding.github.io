@@ -51,8 +51,42 @@ export function useCourseUnitSelection({
   void _courses; // Reserved for future course validation
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [selectedCourseId, setSelectedCourseId] = useState<CourseId | "">("");
-  const [selectedUnitId, setSelectedUnitId] = useState<UnitId | "">("");
+  const courseFromUrl = (searchParams.get("course") as CourseId) || "";
+  const unitFromUrl = (searchParams.get("unit") as UnitId) || "";
+  const unitBelongsToCourse = (unitId: UnitId | "", courseId: CourseId | "") =>
+    units.some((u) => u.id === unitId && u.courseId === courseId);
+
+  // Adopt URL values (when present), then drop a unit outside the course.
+  const syncFromUrl = (course: CourseId | "", unit: UnitId | "") => {
+    const nextCourse = courseFromUrl || course;
+    let nextUnit = includeUnit && unitFromUrl ? unitFromUrl : unit;
+    if (
+      includeUnit &&
+      nextCourse &&
+      nextUnit &&
+      !unitBelongsToCourse(nextUnit, nextCourse)
+    ) {
+      nextUnit = "";
+    }
+    return { course: nextCourse, unit: nextUnit };
+  };
+
+  const [initial] = useState(() => syncFromUrl("", ""));
+  const [selectedCourseId, setSelectedCourseId] = useState<CourseId | "">(
+    initial.course
+  );
+  const [selectedUnitId, setSelectedUnitId] = useState<UnitId | "">(
+    initial.unit
+  );
+
+  const search = searchParams.toString();
+  const [syncedSearch, setSyncedSearch] = useState(search);
+  if (syncedSearch !== search) {
+    setSyncedSearch(search);
+    const next = syncFromUrl(selectedCourseId, selectedUnitId);
+    setSelectedCourseId(next.course);
+    setSelectedUnitId(next.unit);
+  }
 
   // Filter units by selected course
   const unitsForSelectedCourse = useMemo(
@@ -63,39 +97,15 @@ export function useCourseUnitSelection({
     [selectedCourseId, units]
   );
 
-  // Sync state from URL on mount and URL changes
+  // Drop a URL unit that doesn't belong to the selected course.
+  const urlUnitIsStale =
+    includeUnit &&
+    !!selectedCourseId &&
+    !!unitFromUrl &&
+    !unitBelongsToCourse(unitFromUrl, selectedCourseId);
   useEffect(() => {
-    const courseFromUrl = searchParams.get("course") as CourseId;
-    const unitFromUrl = searchParams.get("unit") as UnitId;
-
-    if (courseFromUrl && courseFromUrl !== selectedCourseId) {
-      setSelectedCourseId(courseFromUrl);
-    }
-    if (includeUnit && unitFromUrl && unitFromUrl !== selectedUnitId) {
-      setSelectedUnitId(unitFromUrl);
-    }
-  }, [searchParams, selectedCourseId, selectedUnitId, includeUnit]);
-
-  // Clear unit when course changes and unit doesn't belong to new course
-  useEffect(() => {
-    if (!includeUnit) return;
-
-    if (selectedCourseId && selectedUnitId) {
-      const unitBelongsToCourse = unitsForSelectedCourse.some(
-        (u) => u.id === selectedUnitId
-      );
-      if (!unitBelongsToCourse) {
-        setSelectedUnitId("");
-        setSearchParams({ course: selectedCourseId });
-      }
-    }
-  }, [
-    selectedCourseId,
-    selectedUnitId,
-    unitsForSelectedCourse,
-    setSearchParams,
-    includeUnit,
-  ]);
+    if (urlUnitIsStale) setSearchParams({ course: selectedCourseId });
+  }, [urlUnitIsStale, selectedCourseId, setSearchParams]);
 
   // Handler for course selection
   const handleCourseChange = useCallback(

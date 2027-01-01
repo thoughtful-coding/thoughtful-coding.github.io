@@ -1,3 +1,4 @@
+import { useCallback, useSyncExternalStore } from "react";
 import { create } from "zustand";
 import {
   persist,
@@ -844,16 +845,29 @@ export const useCompletedSectionsForLesson = (
 
 export const useAllCompletions = () =>
   useProgressStore((state) => state.completion);
-export const useIsPenaltyActive = (): boolean =>
-  useProgressStore(
-    (state) =>
-      state.penaltyEndTime !== null && Date.now() < state.penaltyEndTime
-  );
+// Whole seconds left in the penalty; re-renders every second while active.
 export const useRemainingPenaltyTime = (): number => {
   const penaltyEndTime = useProgressStore((state) => state.penaltyEndTime);
-  if (penaltyEndTime === null || Date.now() >= penaltyEndTime) return 0;
-  return Math.ceil((penaltyEndTime - Date.now()) / 1000);
+  const subscribe = useCallback(
+    (onTick: () => void) => {
+      if (penaltyEndTime === null || Date.now() >= penaltyEndTime) {
+        return () => {};
+      }
+      const interval = setInterval(() => {
+        onTick();
+        if (Date.now() >= penaltyEndTime) clearInterval(interval);
+      }, 1000);
+      return () => clearInterval(interval);
+    },
+    [penaltyEndTime]
+  );
+  const getSnapshot = () =>
+    penaltyEndTime === null
+      ? 0
+      : Math.max(0, Math.ceil((penaltyEndTime - Date.now()) / 1000));
+  return useSyncExternalStore(subscribe, getSnapshot);
 };
+export const useIsPenaltyActive = (): boolean => useRemainingPenaltyTime() > 0;
 export const useIsSyncing = () => useProgressStore((state) => state.isSyncing);
 export const useLastSyncError = () =>
   useProgressStore((state) => state.lastSyncError);
