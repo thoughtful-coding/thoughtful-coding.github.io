@@ -28,7 +28,7 @@ test.describe("Instructor Dashboard - Authenticated Tests", () => {
       page.getByRole("link", { name: "Reflective Learning ↗" })
     ).toBeVisible();
     await expect(page.getByText("The Science Behind the Method")).toBeVisible();
-    await expect(page.getByRole("cell", { name: "33%" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "25%" })).toBeVisible();
   });
 
   test("Can see student-centric data by clicking in left-most column", async ({

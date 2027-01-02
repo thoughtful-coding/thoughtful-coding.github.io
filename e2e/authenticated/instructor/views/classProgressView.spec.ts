@@ -27,7 +27,7 @@ test.describe("Progress View - Authenticated Tests", () => {
       page.getByRole("link", { name: "Reflective Learning ↗" })
     ).toBeVisible();
     await expect(page.getByText("The Science Behind the Method")).toBeVisible();
-    await expect(page.getByRole("cell", { name: "33%" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "25%" })).toBeVisible();
   });
 
   test("Test can use URL to jump to given unit/data", async ({ page }) => {
@@ -52,6 +52,6 @@ test.describe("Progress View - Authenticated Tests", () => {
       page.getByRole("link", { name: "Reflective Learning ↗" })
     ).toBeVisible();
     await expect(page.getByText("The Science Behind the Method")).toBeVisible();
-    await expect(page.getByRole("cell", { name: "33%" })).toBeVisible();
+    await expect(page.getByRole("cell", { name: "25%" })).toBeVisible();
   });
 });
